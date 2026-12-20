@@ -1,0 +1,443 @@
+
+/* =========================================
+   PROJECTS SECTION
+========================================= */
+
+.projects-heading h2,
+.project-details h3 {
+    color: #24201c;
+}
+
+.projects-section {
+    position: relative;
+
+    width: 100%;
+    min-height: 650px;
+
+    padding: 45px 4.5% 25px 7.8%;
+
+    border-top: 1px solid rgba(33, 30, 27, 0.4);
+}
+
+.projects-content {
+    width: 100%;
+    max-width: 1550px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   PROJECT SECTION HEADING
+========================================= */
+
+.projects-heading {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+
+    align-items: center;
+    gap: 35px;
+
+    margin-bottom: 25px;
+}
+
+.section-kicker {
+    font-family: var(--pixel);
+    font-size: clamp(10px, 0.8vw, 14px);
+    font-weight: 400;
+
+    margin-bottom: 10px;
+}
+
+.projects-heading h2 {
+    font-family: var(--display);
+    font-weight: 400;
+
+    font-size: clamp(65px, 6vw, 105px);
+    line-height: 1;
+
+    white-space: nowrap;
+}
+
+.projects-intro {
+    max-width: 390px;
+
+    font-family: var(--body);
+    font-size: clamp(13px, 1vw, 17px);
+    line-height: 1.8;
+
+    border-left: 2px solid var(--text);
+    padding-left: 20px;
+}
+
+/* =========================================
+   PROJECT CARDS
+========================================= */
+
+.project-card {
+    display: grid;
+    gap: 25px;
+
+    padding: 12px;
+
+    border: 1.5px solid var(--border);
+
+    background: transparent;
+
+    transition: background 0.25s ease;
+}
+
+.project-card:hover {
+    background: rgba(237, 129, 46, 0.055);
+}
+
+/* FEATURED PROJECT */
+
+.featured-project {
+    grid-template-columns: 38% 1fr;
+
+    margin-bottom: 17px;
+}
+
+.project-image {
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+    position: relative;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.035);
+}
+
+/* PROJECT INFORMATION */
+
+.project-details {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.project-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+
+    font-family: var(--pixel);
+    font-size: clamp(9px, 0.8vw, 13px);
+}
+
+.project-meta a {
+    font-size: clamp(8px, 0.7vw, 11px);
+    white-space: nowrap;
+
+    transition: color 0.2s ease;
+}
+
+.project-meta a:hover {
+    color: var(--accent);
+}
+
+/* PROJECT TITLE */
+
+.project-details h3 {
+    align-self: flex-start;
+
+    display: inline-block;
+
+    font-family: var(--display);
+    font-size: clamp(35px, 3.5vw, 58px);
+    font-weight: 400;
+
+    line-height: 1.2;
+
+    border-bottom: 5px solid var(--accent);
+
+    margin: 7px 0 9px;
+}
+
+/* PROJECT DESCRIPTION */
+
+.project-details p {
+    font-family: var(--body);
+    font-size: clamp(11px, 0.85vw, 15px);
+
+    line-height: 1.75;
+}
+
+/* =========================================
+   SECONDARY PROJECT GRID
+========================================= */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 17px;
+}
+
+.project-grid .project-card {
+    grid-template-columns: 42% 1fr;
+
+    gap: 15px;
+}
+
+.project-grid .project-image img {
+    min-height: 185px;
+}
+
+.project-grid .project-details h3 {
+    font-size: clamp(28px, 2.8vw, 44px);
+
+    border-bottom-width: 4px;
+    margin: 6px 0;
+}
+
+.project-grid .project-meta {
+    font-size: clamp(8px, 0.7vw, 11px);
+}
+
+.project-grid .project-meta a {
+    font-size: clamp(7px, 0.6vw, 10px);
+}
+
+.project-grid .project-details p {
+    font-size: clamp(10px, 0.75vw, 13px);
+    line-height: 1.65;
+}
+
+/* =========================================
+   PROJECT FOOTER
+========================================= */
+
+.projects-footer {
+    margin-top: 28px;
+    padding: 14px 15px;
+
+    border-top: 2px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.projects-footer h3 {
+    font-family: var(--pixel);
+    font-size: clamp(12px, 1.2vw, 19px);
+    font-weight: 400;
+}
+
+.projects-footer a {
+    font-family: var(--pixel);
+    font-size: clamp(10px, 0.9vw, 15px);
+
+    border-bottom: 3px solid var(--accent);
+
+    white-space: nowrap;
+
+    transition: color 0.2s ease;
+}
+
+.projects-footer a:hover {
+    color: var(--accent);
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1600px) {
+
+    .projects-section {
+        padding-left: 7.8%;
+        padding-right: 4.5%;
+    }
+
+    .projects-heading h2 {
+        font-size: clamp(95px, 6vw, 110px);
+    }
+
+    .featured-project {
+        min-height: 265px;
+    }
+
+    .project-grid .project-card {
+        min-height: 225px;
+    }
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .projects-section {
+        padding: 40px 5% 25px 7%;
+    }
+
+    .projects-heading {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 20px;
+    }
+
+    .projects-heading h2 {
+        font-size: clamp(55px, 6vw, 75px);
+        white-space: normal;
+    }
+
+    .project-grid .project-card {
+        grid-template-columns: 40% 1fr;
+        gap: 12px;
+    }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .projects-section {
+        padding: 45px 6%;
+    }
+
+    .projects-heading {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .projects-heading h2 {
+        font-size: clamp(60px, 9vw, 85px);
+    }
+
+    .projects-intro {
+        max-width: 550px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-project,
+    .project-grid .project-card {
+        grid-template-columns: 40% 1fr;
+    }
+
+    .project-details h3 {
+        font-size: clamp(35px, 5vw, 48px);
+    }
+
+    .project-details p {
+        font-size: 13px;
+    }
+}
+
+/* PROJECT HEADING SPACING + TYPOGRAPHY */
+
+.projects-heading {
+    display: grid !important;
+    grid-template-columns: max-content 1fr;
+    justify-content: start !important;
+    align-items: center;
+    column-gap: 105px;
+}
+
+.projects-intro {
+    font-family: var(--pixel);
+    font-size: clamp(10px, 0.85vw, 13px);
+    line-height: 2;
+    max-width: 420px;
+    margin: 0 !important;
+    justify-self: start;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+
+    .projects-section {
+        padding: 35px 5%;
+    }
+
+    .projects-heading h2 {
+        font-size: clamp(48px, 11vw, 65px);
+        line-height: 1;
+    }
+
+    .section-kicker {
+        font-size: 9px;
+    }
+
+    .projects-intro {
+        font-size: 11px;
+        padding-left: 12px;
+    }
+
+    .featured-project,
+    .project-grid .project-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 9px;
+    }
+
+    .project-image img,
+    .project-grid .project-image img {
+        height: 190px;
+        min-height: 190px;
+        object-fit: cover;
+    }
+
+    .project-details h3,
+    .project-grid .project-details h3 {
+        font-size: 35px;
+    }
+
+    .project-details p,
+    .project-grid .project-details p {
+        font-size: 11px;
+    }
+
+    .project-meta {
+        font-size: 9px;
+    }
+
+    .project-meta a {
+        font-size: 8px;
+    }
+
+    .projects-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .projects-footer h3 {
+        font-size: 11px;
+    }
+
+    .projects-footer a {
+        font-size: 10px;
+    }
+}

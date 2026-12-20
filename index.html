@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f4ebdf">
+    <meta name="author" content="Arkonil Sarkar">
+    <meta name="description" content="Arkonil Sarkar - Engineer, Developer and Creator.">
+
+    <title>Arkonil Sarkar | Portfolio</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- STYLESHEETS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/intro.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <link rel="stylesheet" href="css/skills.css">
+    <link rel="stylesheet" href="css/about.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         PORTFOLIO INTRO / LOADING SCREEN
+    ====================================== -->
+
+    <div class="intro-screen" id="introScreen">
+
+        <div class="intro-pixels" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="intro-content">
+
+            <div class="intro-topline">
+                <span>ARKONIL OS</span>
+                <span>BOOT SEQUENCE / 001</span>
+            </div>
+
+            <div class="intro-title">
+
+                <p class="intro-kicker">WELCOME TO THE WORLD OF</p>
+
+                <h1>
+                    ARKONIL<span>.</span><br>
+                    SARKAR
+                </h1>
+
+                <p class="intro-subtitle">
+                    ENGINEER / DEVELOPER / CREATOR
+                </p>
+
+            </div>
+
+            <div class="intro-loader">
+
+                <div class="intro-loader-info">
+                    <span id="loadingMessage">GENERATING TERRAIN...</span>
+                    <span id="loadingPercentage">0%</span>
+                </div>
+
+                <div class="pixel-progress">
+                    <div class="pixel-progress-fill" id="loadingBar"></div>
+                </div>
+
+                <div class="intro-loader-footer">
+                    <span>PLEASE WAIT</span>
+                    <span>ESTABLISHING CONNECTION...</span>
+                </div>
+
+            </div>
+
+            <div class="intro-bottomline">
+                <span>CREATED BY ARKONIL SARKAR</span>
+                <span>© 2026</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <header class="navbar">
+
+        <a href="#home" class="brand">
+            <div class="brand-logo">A.</div>
+            <span>Arkonil Sarkar</span>
+        </a>
+
+        <div class="nav-line"></div>
+
+        <nav class="nav-links">
+            <a href="#home">[ Home ]</a>
+            <a href="#projects">[ Projects ]</a>
+            <a href="#skills">[ Skills ]</a>
+            <a href="#about">[ About ]</a>
+            <a href="#gallery">[ Gallery ]</a>
+        </nav>
+
+        <a href="mailto:your-email@example.com" class="connect-btn">
+            Connect With ME
+            <img src="assets/icons/redirect.png" alt="" class="redirect-icon">
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- =====================================
+             SCROLL PROGRESS
+        ====================================== -->
+
+        <aside class="section-progress" aria-label="Page progress">
+
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+                <div class="progress-marker"></div>
+            </div>
+
+            <nav class="progress-numbers" aria-label="Section navigation">
+                <a href="#home" class="active">01</a>
+                <a href="#projects">02</a>
+                <a href="#skills">03</a>
+                <a href="#about">04</a>
+                <a href="#gallery">05</a>
+                <span>06</span>
+                <span>07</span>
+            </nav>
+
+        </aside>
+
+
+        <!-- =====================================
+             01 / HOME
+        ====================================== -->
+
+        <section id="home" class="home-section">
+
+            <div class="home-content">
+
+                <div class="hero-text">
+
+                    <p class="greeting">Hello, I'm</p>
+
+                    <h1>
+                        <span class="scramble-text">ARKONIL</span>
+                        <br>
+                        <span class="scramble-text">SARKAR</span><span class="name-dot">.</span>
+                    </h1>
+
+                    <h2>ENGINEER / DEVELOPER / CREATOR</h2>
+
+                    <p class="hero-description">
+                        An ECE undergrad who builds useful things,
+                        explores ideas, and tells stories through code,
+                        photos and words.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#projects" class="primary-btn view-projects-btn">
+                            VIEW PROJECTS
+                            <img src="assets/icons/redirect.png" alt="" class="redirect-icon">
+                        </a>
+
+                        <a href="#about" class="secondary-btn">
+                            [ ABOUT ME ]
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-visual">
+
+                    <div class="orange-circle"></div>
+
+                    <span class="decoration circle-one"></span>
+                    <span class="decoration cross-one">+</span>
+                    <span class="decoration circle-two"></span>
+
+                    <img
+                        src="assets/images/profile.png"
+                        alt="Portrait of Arkonil Sarkar"
+                        class="profile-image"
+                    >
+
+                    <div class="hero-side-label">
+                        ECE STUDENT<br>
+                        //<br>
+                        BUILDER<br>
+                        PHOTOGRAPHER<br>
+                        WRITER
+                        <span></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             02 / PROJECTS
+        ====================================== -->
+
+        <section id="projects" class="projects-section">
+
+            <div class="projects-content">
+
+                <div class="projects-heading">
+
+                    <div>
+                        <p class="section-kicker">[ 02 / SELECTED WORK ]</p>
+
+                        <h2>
+                            THINGS I'VE BUILT<span class="orange-dot">.</span>
+                        </h2>
+                    </div>
+
+                    <p class="projects-intro">
+                        A collection of experiments, ideas and
+                        projects across software, AI and
+                        connected systems.
+                    </p>
+
+                </div>
+
+
+                <!-- FEATURED PROJECT -->
+
+                <article class="project-card featured-project">
+
+                    <div class="project-image">
+                        <img
+                            src="assets/images/khetsaarthi.png"
+                            alt="KhetSaarthi project preview"
+                        >
+                    </div>
+
+                    <div class="project-details">
+
+                        <div class="project-meta">
+                            <span>01 / AI + IOT</span>
+
+                            <a href="#" target="_blank" rel="noopener noreferrer">
+                                VIEW PROJECT
+                                <img src="assets/icons/redirect.png" alt="" class="redirect-icon">
+                            </a>
+                        </div>
+
+                        <h3>KHETSAARTHI</h3>
+
+                        <p>
+                            An AI-powered digital farming assistant
+                            for crop guidance, environmental sensor
+                            data, ESP32-based IoT monitoring and
+                            AI-assisted recommendations.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- SECONDARY PROJECTS -->
+
+                <div class="project-grid">
+
+                    <article class="project-card">
+
+                        <div class="project-image">
+                            <img
+                                src="assets/images/solace.png"
+                                alt="SOLACE project preview"
+                            >
+                        </div>
+
+                        <div class="project-details">
+
+                            <div class="project-meta">
+                                <span>02 / AI + WEB</span>
+
+                                <a href="#" target="_blank" rel="noopener noreferrer">
+                                    VIEW PROJECT
+                                    <img src="assets/icons/redirect.png" alt="" class="redirect-icon">
+                                </a>
+                            </div>
+
+                            <h3>SOLACE</h3>
+
+                            <p>
+                                An AI-powered emotional support
+                                companion with personalised
+                                conversations, user preferences,
+                                context-aware responses and mood
+                                check-ins.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-card">
+
+                        <div class="project-image">
+                            <img
+                                src="assets/images/smcs-farewell.png"
+                                alt="SMCS Farewell project preview"
+                            >
+                        </div>
+
+                        <div class="project-details">
+
+                            <div class="project-meta">
+                                <span>03 / WEB DEVELOPMENT</span>
+
+                                <a href="#" target="_blank" rel="noopener noreferrer">
+                                    VIEW PROJECT
+                                    <img src="assets/icons/redirect.png" alt="" class="redirect-icon">
+                                </a>
+                            </div>
+
+                            <h3>SMCS FAREWELL</h3>
+
+                            <p>
+                                A farewell website for the graduating
+                                class of St. Mary's Convent School,
+                                built with HTML, CSS and JavaScript.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <div class="projects-footer">
+
+                    <h3>MORE EXPERIMENTS IN PROGRESS...</h3>
+
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+                        VIEW GITHUB
+                        <img src="assets/icons/redirect.png" alt="" class="redirect-icon">
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             03 / SKILLS
+        ====================================== -->
+
+        <section id="skills" class="skills-section">
+
+            <div class="skills-content">
+
+                <div class="skills-heading">
+
+                    <div class="skills-title">
+                        <p class="section-kicker">[ 03 / MY SKILLSET ]</p>
+                        <h2>SKILLS<span class="orange-dot">.</span></h2>
+                    </div>
+
+                    <p class="skills-intro">
+                        A blend of technical knowledge,
+                        creative expertise and practical
+                        experience across multiple domains.
+                    </p>
+
+                </div>
+
+
+                <div class="skills-body">
+
+                    <!-- SKILLS ILLUSTRATION -->
+
+                    <div class="skills-visual">
+
+                        <img
+                            src="assets/images/skill.png"
+                            alt="Laptop illustration representing programming and creativity"
+                            class="skills-illustration"
+                        >
+
+                    </div>
+
+
+                    <!-- SKILL GROUPS -->
+
+                    <div class="skills-groups">
+
+                        <!-- TECHNICAL SKILLS -->
+
+                        <div class="skill-group">
+
+                            <div class="skill-group-heading">
+
+                                <div class="skill-group-title">
+                                    <img src="assets/icons/code.png" alt="">
+                                    <h3>TECHNICAL SKILLS</h3>
+                                </div>
+
+                                <span class="group-decoration">✣</span>
+
+                            </div>
+
+
+                            <div class="skill-list">
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/java.png" alt="Java">
+                                    <span>Java</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/c.png" alt="C">
+                                    <span>C</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/python.png" alt="Python">
+                                    <span>Python</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/html5.png" alt="HTML">
+                                    <span>HTML</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/css3.png" alt="CSS">
+                                    <span>CSS</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/javascript.png" alt="JavaScript">
+                                    <span>JavaScript</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/nodejs.png" alt="Node.js">
+                                    <span>Node.js</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/express.png" alt="Express">
+                                    <span>Express</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/git.png" alt="Git">
+                                    <span>Git</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/supabase.png" alt="Supabase">
+                                    <span>Supabase</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/firebase.png" alt="Firebase">
+                                    <span>Firebase</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CREATIVE SKILLS -->
+
+                        <div class="skill-group">
+
+                            <div class="skill-group-heading">
+
+                                <div class="skill-group-title">
+                                    <img src="assets/icons/palette.png" alt="">
+                                    <h3>CREATIVE SKILLS</h3>
+                                </div>
+
+                                <span class="group-decoration">✣</span>
+
+                            </div>
+
+
+                            <div class="skill-list">
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/figma.png" alt="Figma">
+                                    <span>UI / UX Design</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/photoshop.png" alt="Photoshop">
+                                    <span>Graphic Design</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/premiere.png" alt="Premiere Pro">
+                                    <span>Video Editing</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/writing-pencil.png" alt="Writing">
+                                    <span>Writing</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- OTHER SKILLS -->
+
+                        <div class="skill-group">
+
+                            <div class="skill-group-heading">
+
+                                <div class="skill-group-title">
+                                    <img src="assets/icons/layers.png" alt="">
+                                    <h3>OTHER SKILLS</h3>
+                                </div>
+
+                                <span class="group-decoration">✣</span>
+
+                            </div>
+
+
+                            <div class="skill-list">
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/team.png" alt="">
+                                    <span>Project Management</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/lightbulb.png" alt="">
+                                    <span>Problem Solving</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/handshake.png" alt="">
+                                    <span>Team Collaboration</span>
+                                </div>
+
+                                <div class="skill-item">
+                                    <img src="assets/icons/speech-bubble.png" alt="">
+                                    <span>Communication</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SKILLS FOOTER -->
+
+                <div class="skills-footer">
+
+                    <h3>ALWAYS LEARNING. ALWAYS BUILDING...</h3>
+
+                    <a href="#" class="resume-link">
+                        VIEW RESUME
+                        <img src="assets/icons/redirect.png" alt="" class="redirect-icon">
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             04 / ABOUT
+        ====================================== -->
+
+            <section id="about" class="about-section">
+
+                <div class="about-content">
+
+                    <p class="about-kicker">[ 04 / A LITTLE ABOUT ME ]</p>
+
+                    <div class="about-heading">
+
+                        <h2>
+                            CURIOUS BY NATURE<span>.</span>
+                        </h2>
+
+                        <p class="about-heading-intro">
+                            An ECE student exploring the intersection
+                            of technology, creativity and ideas.
+                        </p>
+
+                    </div>
+
+
+                    <div class="about-main">
+
+                        <!-- ABOUT IMAGE -->
+
+                        <div class="about-photo-frame">
+
+                            <img
+                                src="assets/images/techme.png"
+                                alt="Arkonil at his desk, surrounded by technology and creative tools"
+                                class="about-photo"
+                            >
+
+                            <div class="about-photo-caption">
+                                [ THE PERSON BEHIND THE PROJECTS ]
+                            </div>
+
+                        </div>
+
+
+                        <!-- ABOUT STORY -->
+
+                        <div class="about-story">
+
+                            <div class="about-story-heading">
+                                <h3>A LITTLE CONTEXT</h3>
+                            </div>
+
+                            <p>
+                                My curiosity started with games. I kept wondering
+                                how they worked, and that curiosity led me toward
+                                the software, applications and technology behind
+                                them. Since then, I've been drawn to exploring,
+                                building and experimenting.
+                            </p>
+
+                            <div class="about-story-divider"></div>
+
+                            <p>
+                                I'm an ECE student with interests spanning technology,
+                                AI and IoT, alongside photography, writing, music,
+                                gaming and filmmaking. I want to create something
+                                innovative, useful and genuinely creative.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUICK FACTS -->
+
+                    <div class="about-facts">
+
+                        <div class="about-fact">
+
+                            <span class="about-fact-label">CURRENTLY</span>
+
+                            <p>ECE STUDENT</p>
+
+                        </div>
+
+
+                        <div class="about-fact">
+
+                            <span class="about-fact-label">EXPLORING</span>
+
+                            <p>AI · IoT · SOFTWARE</p>
+
+                        </div>
+
+
+                        <div class="about-fact">
+
+                            <span class="about-fact-label">BEYOND THE SCREEN</span>
+
+                            <p>PHOTOGRAPHY · MUSIC · WRITING · FILM</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ABOUT FOOTER -->
+
+                    <div class="about-footer">
+
+                        <div class="about-footer-mark"></div>
+
+                        <p>
+                            ALWAYS CURIOUS. ALWAYS CREATING<span>.</span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+        <!-- =====================================
+             05 / GALLERY
+        ====================================== -->
+
+        <section id="gallery" class="gallery-section">
+            <!-- Gallery section will be designed later -->
+        </section>
+
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/main.js"></script>
+
+</body>
+</html>

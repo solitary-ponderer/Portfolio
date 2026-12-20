@@ -1,0 +1,466 @@
+
+/* =========================================
+   ARKONIL SARKAR | INTRO EXPERIENCE
+========================================= */
+
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: var(--bg);
+    color: var(--text);
+
+    isolation: isolate;
+}
+
+/* =========================================
+   BACKGROUND TEXTURE
+========================================= */
+
+.intro-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background-image:
+        linear-gradient(to right, rgba(36,32,28,.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(36,32,28,.055) 1px, transparent 1px),
+        linear-gradient(to right, rgba(36,32,28,.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(36,32,28,.025) 1px, transparent 1px);
+
+    background-size:
+        100px 100px,
+        100px 100px,
+        20px 20px,
+        20px 20px;
+}
+
+.intro-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' fill='none'%3E%3Cg stroke='%2324201c' stroke-width='1.1' opacity='.23'%3E%3Ccircle cx='480' cy='130' r='65'/%3E%3Ccircle cx='480' cy='130' r='53' stroke-dasharray='4 5'/%3E%3Cpath d='M400 130h160M480 50v160M35 380h80v-35h40v70h50v-35h45'/%3E%3Cpath d='M35 450q45-100 90-45t90-10t90 0'/%3E%3Cpath d='M350 350h35v-35h70v35h35'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-size: 600px;
+    background-position: center;
+    opacity: .22;
+}
+
+/* =========================================
+   INTRO CONTENT
+========================================= */
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(810px, 86%);
+
+    transition: width .9s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* TOP AND BOTTOM LABELS */
+
+.intro-topline,
+.intro-bottomline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    font-family: var(--pixel);
+    font-size: clamp(8px, .75vw, 11px);
+    letter-spacing: 1px;
+}
+
+.intro-topline {
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(36,32,28,.45);
+}
+
+.intro-bottomline {
+    padding-top: 13px;
+    border-top: 1px solid rgba(36,32,28,.45);
+    color: var(--muted);
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+.intro-title {
+    text-align: center;
+    padding: 65px 0 55px;
+
+    transition:
+        padding .9s cubic-bezier(.22, 1, .36, 1),
+        transform .9s cubic-bezier(.22, 1, .36, 1);
+}
+
+.intro-kicker {
+    font-family: var(--pixel);
+    font-size: clamp(9px, .9vw, 12px);
+    line-height: 1.8;
+    margin-bottom: 24px;
+
+    opacity: 1;
+    transform: translateY(0);
+
+    transition:
+        opacity .8s ease,
+        transform .9s cubic-bezier(.22, 1, .36, 1);
+}
+
+.intro-title h1 {
+    font-family: var(--pixel);
+    font-size: clamp(34px, 6.5vw, 76px);
+    font-weight: 700;
+
+    line-height: 1.4;
+    letter-spacing: -2px;
+
+    color: var(--text);
+
+    transition:
+        font-size .9s cubic-bezier(.22, 1, .36, 1),
+        letter-spacing .9s ease,
+        transform .9s cubic-bezier(.22, 1, .36, 1);
+}
+
+.intro-title h1 span {
+    color: var(--accent);
+}
+
+.intro-subtitle {
+    font-family: var(--pixel);
+    font-size: clamp(8px, .8vw, 11px);
+    line-height: 2;
+    letter-spacing: 1px;
+    margin-top: 23px;
+
+    opacity: 1;
+    transform: translateY(0);
+
+    transition:
+        opacity .8s ease,
+        transform .9s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* =========================================
+   LOADER
+========================================= */
+
+.intro-loader {
+    margin-bottom: 50px;
+}
+
+.intro-loader-info,
+.intro-loader-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    font-family: var(--pixel);
+    font-size: clamp(8px, .75vw, 11px);
+}
+
+.intro-loader-info {
+    margin-bottom: 10px;
+}
+
+#loadingPercentage {
+    color: var(--accent);
+}
+
+/* BLOCK PROGRESS BAR */
+
+.pixel-progress {
+    width: 100%;
+    height: 22px;
+
+    padding: 3px;
+
+    border: 2px solid var(--text);
+    border-radius: 0;
+
+    background: rgba(36,32,28,.08);
+    overflow: hidden;
+}
+
+.pixel-progress-fill {
+    width: 0%;
+    height: 100%;
+
+    background: repeating-linear-gradient(
+        90deg,
+        var(--accent) 0px,
+        var(--accent) 13px,
+        #d9691d 13px,
+        #d9691d 16px
+    );
+
+    transition: width .15s linear;
+}
+
+.intro-loader-footer {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 8px;
+}
+
+/* =========================================
+   PIXEL PARTICLES
+========================================= */
+
+.intro-pixels {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.intro-pixels span {
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    background: var(--accent);
+    opacity: .45;
+
+    animation: pixelFloat 3s ease-in-out infinite alternate;
+}
+
+.intro-pixels span:nth-child(1)  { top: 15%; left: 12%; }
+.intro-pixels span:nth-child(2)  { top: 25%; left: 82%; width: 15px; height: 15px; }
+.intro-pixels span:nth-child(3)  { top: 70%; left: 17%; }
+.intro-pixels span:nth-child(4)  { top: 80%; left: 88%; width: 14px; height: 14px; }
+.intro-pixels span:nth-child(5)  { top: 45%; left: 8%; width: 6px; height: 6px; }
+.intro-pixels span:nth-child(6)  { top: 35%; left: 92%; }
+.intro-pixels span:nth-child(7)  { top: 88%; left: 40%; width: 7px; height: 7px; }
+.intro-pixels span:nth-child(8)  { top: 12%; left: 65%; width: 6px; height: 6px; }
+.intro-pixels span:nth-child(9)  { top: 60%; left: 75%; }
+.intro-pixels span:nth-child(10) { top: 18%; left: 35%; width: 7px; height: 7px; }
+.intro-pixels span:nth-child(11) { top: 90%; left: 70%; }
+.intro-pixels span:nth-child(12) { top: 50%; left: 95%; width: 6px; height: 6px; }
+.intro-pixels span:nth-child(13) { top: 75%; left: 5%; width: 14px; height: 14px; }
+.intro-pixels span:nth-child(14) { top: 8%; left: 90%; }
+.intro-pixels span:nth-child(15) { top: 40%; left: 25%; width: 6px; height: 6px; }
+.intro-pixels span:nth-child(16) { top: 65%; left: 55%; width: 7px; height: 7px; }
+
+.intro-pixels span:nth-child(3n) {
+    animation-delay: .5s;
+}
+
+.intro-pixels span:nth-child(3n + 1) {
+    animation-delay: 1s;
+}
+
+@keyframes pixelFloat {
+    from {
+        transform: translateY(0);
+        opacity: .2;
+    }
+
+    to {
+        transform: translateY(-14px);
+        opacity: .65;
+    }
+}
+
+/* =========================================
+   STAGE 2: SMOOTH BRAND TRANSITION
+========================================= */
+
+/* Fade and move the loading interface away */
+
+.intro-topline,
+.intro-loader,
+.intro-bottomline,
+.intro-pixels {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition:
+        opacity .8s ease,
+        transform .9s cubic-bezier(.22, 1, .36, 1),
+        visibility .8s ease;
+}
+
+.intro-screen.is-branding .intro-topline,
+.intro-screen.is-branding .intro-loader,
+.intro-screen.is-branding .intro-bottomline,
+.intro-screen.is-branding .intro-pixels {
+    opacity: 0;
+    transform: translateY(-18px);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Expand content to the centre */
+
+.intro-screen.is-branding .intro-content {
+    width: 100%;
+    text-align: center;
+}
+
+/* Smoothly reposition the title */
+
+.intro-screen.is-branding .intro-title {
+    padding: 0;
+    transform: translateY(0);
+}
+
+/* Keep the welcome message visible */
+
+.intro-screen.is-branding .intro-kicker {
+    margin-bottom: 20px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Smoothly resize the name */
+
+.intro-screen.is-branding .intro-title h1 {
+    font-family: var(--pixel);
+    font-size: clamp(30px, 5vw, 65px);
+    line-height: 1.5;
+    letter-spacing: -2px;
+    transform: translateY(0);
+}
+
+/* Keep the subtitle visible */
+
+.intro-screen.is-branding .intro-subtitle {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   STAGE 3: INTRO EXIT
+========================================= */
+
+.intro-screen.intro-exit {
+    pointer-events: none;
+    animation: introReveal .9s cubic-bezier(.76, 0, .24, 1) forwards;
+}
+
+@keyframes introReveal {
+    0% {
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+    }
+
+    100% {
+        clip-path: inset(0 0 100% 0);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   HOMEPAGE REVEAL
+========================================= */
+
+body.intro-active {
+    overflow: hidden;
+}
+
+body.intro-active .navbar,
+body.intro-active main {
+    opacity: 0;
+}
+
+body.site-revealing .navbar {
+    animation: siteReveal .8s .1s ease forwards;
+}
+
+body.site-revealing main {
+    animation: siteReveal .9s .2s ease forwards;
+}
+
+@keyframes siteReveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-pixels span {
+        animation: none;
+    }
+
+    .intro-screen *,
+    .intro-screen::before,
+    .intro-screen::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+
+    .intro-content {
+        width: 88%;
+    }
+
+    .intro-title {
+        padding: 55px 0 45px;
+    }
+
+    .intro-title h1 {
+        font-size: clamp(25px, 7vw, 38px);
+        letter-spacing: -1px;
+    }
+
+    .intro-screen.is-branding .intro-title h1 {
+        font-size: clamp(23px, 7vw, 36px);
+    }
+
+    .intro-topline,
+    .intro-bottomline {
+        font-size: 7px;
+    }
+
+    .intro-loader-info {
+        font-size: 8px;
+    }
+
+    .intro-loader-footer {
+        font-size: 7px;
+    }
+
+    .intro-loader {
+        margin-bottom: 35px;
+    }
+
+    .intro-pixels span {
+        width: 7px;
+        height: 7px;
+    }
+}

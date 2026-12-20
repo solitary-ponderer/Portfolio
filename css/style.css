@@ -1,0 +1,452 @@
+
+/* =========================================
+   ARKONIL SARKAR | GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+    /* COLOURS */
+    --bg: #f4ebdf;
+    --text: #24201c;
+    --accent: #ec7825;
+    --border: #24201c;
+    --muted: #716b64;
+
+    /* TYPOGRAPHY */
+    --display: "Anton", sans-serif;
+    --pixel: "Silkscreen", sans-serif;
+    --body: "IBM Plex Mono", monospace;
+
+    /* LAYOUT */
+    --nav-height: 74px;
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height);
+}
+
+body {
+    position: relative;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+
+    /* GRAPH PAPER BACKGROUND */
+    background-image:
+        linear-gradient(to right, rgba(36,32,28,0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(36,32,28,0.055) 1px, transparent 1px),
+        linear-gradient(to right, rgba(36,32,28,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(36,32,28,0.025) 1px, transparent 1px);
+
+    background-size:
+        100px 100px,
+        100px 100px,
+        20px 20px,
+        20px 20px;
+
+    background-attachment: fixed;
+}
+
+/* TECHNICAL SKETCH OVERLAY */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    z-index: 0;
+    pointer-events: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' fill='none'%3E%3Cg stroke='%2324201c' stroke-width='1.1' opacity='.23'%3E%3Ccircle cx='480' cy='130' r='65'/%3E%3Ccircle cx='480' cy='130' r='53' stroke-dasharray='4 5'/%3E%3Cpath d='M400 130h160M480 50v160M425 75l110 110M425 185L535 75'/%3E%3Cpath d='M35 380h80v-35h40v70h50v-35h45'/%3E%3Cpath d='M35 450q45-100 90-45t90-10t90 0'/%3E%3Cpath d='M350 350h35v-35h70v35h35'/%3E%3Cpath d='M35 100h55v55h40'/%3E%3Cpath d='M350 420h100m-50-50v100'/%3E%3C/g%3E%3Cg stroke='%23ec7825' stroke-width='1.5' opacity='.35'%3E%3Ccircle cx='205' cy='395' r='5'/%3E%3Cpath d='M205 395l25-25'/%3E%3Ccircle cx='480' cy='130' r='4'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-size: 600px 600px;
+    background-position: right 10% top 15%;
+    background-repeat: repeat;
+
+    opacity: 0.22;
+}
+
+/* LAYERING */
+
+.navbar,
+main {
+    position: relative;
+    z-index: 1;
+}
+
+.section-progress {
+    z-index: 90;
+}
+
+/* COMMON ELEMENTS */
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+}
+
+.orange-dot {
+    color: var(--accent);
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--text);
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navbar {
+    width: 100%;
+    height: var(--nav-height);
+    padding: 0 2.5%;
+
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.5vw, 25px);
+
+    background: var(--bg);
+    border-bottom: 1px solid rgba(36, 32, 28, 0.45);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    white-space: nowrap;
+    font-family: var(--pixel);
+    font-size: clamp(11px, 0.85vw, 15px);
+    font-weight: 400;
+}
+
+.brand-logo {
+    font-family: var(--pixel);
+    font-size: clamp(22px, 2vw, 34px);
+    font-weight: 700;
+    letter-spacing: -5px;
+    margin-right: 5px;
+}
+
+.nav-line {
+    flex: 1;
+    height: 1px;
+    min-width: 25px;
+    background: var(--muted);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 1.5vw, 25px);
+    white-space: nowrap;
+}
+
+.nav-links a {
+    font-family: var(--pixel);
+    font-size: clamp(10px, 0.85vw, 15px);
+    font-weight: 400;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.connect-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 9px 15px;
+
+    border: 2px solid var(--text);
+    outline: 1px solid var(--text);
+    outline-offset: 3px;
+
+    font-family: var(--pixel);
+    font-size: clamp(10px, 0.85vw, 15px);
+    font-weight: 400;
+
+    white-space: nowrap;
+    transition: 0.25s ease;
+}
+
+.connect-btn:hover {
+    background: var(--text);
+    color: var(--bg);
+}
+
+/* =========================================
+   REDIRECT ICON SYSTEM
+========================================= */
+
+.redirect-icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+
+    vertical-align: middle;
+
+    transition: transform 0.25s ease;
+}
+
+.view-projects-btn .redirect-icon {
+    filter: brightness(0) invert(1);
+}
+
+.view-projects-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.view-projects-btn .redirect-icon {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    flex-shrink: 0;
+}
+
+.connect-btn .redirect-icon {
+    width: 23px;
+    height: 23px;
+}
+
+.primary-btn .redirect-icon {
+    width: 19px;
+    height: 19px;
+}
+
+.project-meta .redirect-icon {
+    width: 15px;
+    height: 15px;
+}
+
+.projects-footer .redirect-icon {
+    width: 19px;
+    height: 19px;
+}
+
+.connect-btn:hover .redirect-icon,
+.primary-btn:hover .redirect-icon,
+.project-meta a:hover .redirect-icon,
+.projects-footer a:hover .redirect-icon {
+    transform: translate(3px, -3px);
+}
+
+/* =========================================
+   VERTICAL SCROLL PROGRESS
+========================================= */
+
+.section-progress {
+    position: fixed;
+    left: 1.3%;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 65px;
+    height: 320px;
+
+    display: flex;
+    align-items: stretch;
+    gap: 19px;
+
+    z-index: 90;
+}
+
+/* TRACK */
+
+.progress-track {
+    position: relative;
+    width: 2px;
+    height: 100%;
+
+    background: rgba(36, 32, 28, 0.25);
+}
+
+/* FILLED LINE */
+
+.progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 2px;
+    height: 0%;
+
+    background: var(--text);
+}
+
+/* MOVING SQUARE */
+
+.progress-marker {
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    background: var(--text);
+
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+/* NUMBERS */
+
+.progress-numbers {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    font-family: var(--pixel);
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.progress-numbers a,
+.progress-numbers span {
+    color: var(--text);
+    opacity: 0.65;
+
+    transition:
+        opacity 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        font-size 0.25s ease;
+
+    transform-origin: left center;
+}
+
+.progress-numbers a {
+    cursor: pointer;
+}
+
+.progress-numbers .active {
+    font-size: 14px;
+    opacity: 1;
+    transform: scale(1.15);
+    font-weight: 700;
+}
+
+.progress-numbers a:hover {
+    color: var(--accent);
+    opacity: 1;
+}
+
+/* =========================================
+   RESPONSIVE NAVIGATION
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        padding: 0 3%;
+        gap: 15px;
+    }
+
+    .nav-line {
+        display: none;
+    }
+
+    .nav-links {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 750px) {
+
+    :root {
+        --nav-height: 105px;
+    }
+
+    .navbar {
+        height: var(--nav-height);
+        padding: 10px 5%;
+
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .brand {
+        font-size: 12px;
+    }
+
+    .brand-logo {
+        font-size: 24px;
+    }
+
+    .connect-btn {
+        font-size: 10px;
+        padding: 7px 10px;
+    }
+
+    .connect-btn .redirect-icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .nav-links {
+        width: 100%;
+        order: 3;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: clamp(8px, 2vw, 11px);
+    }
+
+    .section-progress {
+        display: none;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .brand {
+        gap: 7px;
+        font-size: 10px;
+    }
+
+    .connect-btn {
+        font-size: 8px;
+        gap: 5px;
+    }
+}
