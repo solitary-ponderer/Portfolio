@@ -1,0 +1,735 @@
+
+/* =========================================
+   05 / GALLERY
+   3D DNA SCROLL GALLERY
+========================================= */
+
+.gallery-section {
+    position: relative;
+    height: 650vh;
+    min-height: 0;
+    padding: 0;
+    border-top: 1px solid rgba(36, 32, 28, .4);
+    isolation: isolate;
+}
+
+.gallery-stage {
+    position: sticky;
+    top: var(--nav-height);
+    width: 100%;
+    height: calc(100svh - var(--nav-height));
+    min-height: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    display: grid;
+    grid-template-columns: 30% 70%;
+    align-items: center;
+
+    padding: 4.5vh 4.2% 5.5vh 8.2%;
+
+    border-top: 1px solid rgba(36, 32, 28, .4);
+    background: var(--bg);
+}
+
+
+/* =========================================
+   LEFT INTRODUCTION
+========================================= */
+
+.gallery-intro {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    align-self: center;
+}
+
+.gallery-kicker {
+    margin-bottom: 12px;
+    font-family: var(--pixel);
+    font-size: clamp(9px, .8vw, 13px);
+    letter-spacing: .5px;
+}
+
+.gallery-intro h2 {
+    font-family: var(--display);
+    font-size: clamp(55px, 5.8vw, 90px);
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: -1px;
+}
+
+.gallery-intro h2 span {
+    color: var(--accent);
+}
+
+.gallery-intro-rule {
+    width: 105px;
+    height: 1px;
+    margin: 18px 0 13px;
+    background: var(--border);
+}
+
+.gallery-description {
+    max-width: 245px;
+    font-family: var(--pixel);
+    font-size: clamp(9px, .8vw, 12px);
+    line-height: 1.9;
+}
+
+.gallery-counter {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 28px;
+    font-family: var(--pixel);
+    font-size: clamp(15px, 1.3vw, 21px);
+}
+
+.gallery-counter #galleryCurrent {
+    min-width: 2ch;
+    color: var(--accent);
+}
+
+.gallery-counter-divider {
+    color: var(--muted);
+}
+
+.gallery-hint {
+    margin-top: 10px;
+    font-family: var(--pixel);
+    font-size: 8px;
+    letter-spacing: .7px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   RIGHT GALLERY VISUAL
+========================================= */
+
+.gallery-visual {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow: visible;
+}
+
+
+/* =========================================
+   3D DNA OUTER SCENE
+========================================= */
+
+.gallery-dna {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    width: 230px;
+    height: 90%;
+    transform: translate(-50%, -50%);
+    perspective: 1000px;
+    perspective-origin: center center;
+    pointer-events: none;
+}
+
+.dna-3d-scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.dna-3d-helix {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1px;
+    height: 1px;
+
+    transform:
+        translate3d(-50%, -50%, 0)
+        rotateY(var(--dna-angle, 0deg));
+
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+
+/* =========================================
+   TWO DNA STRANDS
+========================================= */
+
+.dna-strand {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 230px;
+    height: 1px;
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+}
+
+.dna-segment {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--accent);
+
+    box-shadow:
+        0 0 5px rgba(236, 120, 37, .4),
+        inset 0 0 3px rgba(255, 255, 255, .6);
+
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+}
+
+.dna-strand-b .dna-segment {
+    background: var(--text);
+
+    box-shadow:
+        0 0 5px rgba(36, 32, 28, .3),
+        inset 0 0 3px rgba(255, 255, 255, .5);
+}
+
+
+/* =========================================
+   DNA CONNECTING RUNGS
+========================================= */
+
+.dna-rungs {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
+
+.dna-rung {
+    position: absolute;
+    height: 2px;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+
+    background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--text)
+    );
+
+    opacity: .8;
+
+    box-shadow:
+        0 0 3px rgba(36, 32, 28, .15);
+
+    backface-visibility: visible;
+}
+
+
+/* =========================================
+   IMAGE TRACK
+========================================= */
+
+.gallery-image-track {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: visible;
+    padding-top: 22px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   IMAGE FRAME
+   CONSISTENT FRAME WIDTH
+========================================= */
+
+.gallery-image-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    /* Larger and consistent frame dimensions */
+    width: clamp(190px, 20vw, 270px);
+    height: auto;
+
+    margin: 0;
+    padding: 7px;
+
+    box-sizing: border-box;
+
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translate3d(0, -50%, 0);
+    transform-origin: center center;
+
+    will-change: top, opacity;
+    overflow: visible;
+}
+
+
+/* =========================================
+   ALTERNATING LEFT / RIGHT POSITIONS
+========================================= */
+
+.gallery-image-card:nth-child(4n + 1),
+.gallery-image-card:nth-child(4n + 3) {
+    left: 2%;
+    right: auto;
+}
+
+.gallery-image-card:nth-child(4n + 2),
+.gallery-image-card:nth-child(4n) {
+    left: auto;
+    right: 2%;
+}
+
+
+/* =========================================
+   IMAGE
+   CONSISTENT DISPLAY AREA
+========================================= */
+
+.gallery-image-card img {
+    display: block;
+
+    width: 100%;
+    height: clamp(115px, 16vh, 150px);
+
+    max-width: none;
+    max-height: none;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: rgba(36, 32, 28, .06);
+    filter: none;
+}
+
+
+/* =========================================
+   IMAGE CAPTION
+========================================= */
+
+.gallery-image-card figcaption {
+    display: flex;
+    align-items: center;
+
+    min-height: 23px;
+    padding: 5px 4px 0;
+
+    font-family: var(--pixel);
+    font-size: clamp(7px, .58vw, 9px);
+    letter-spacing: .2px;
+}
+
+
+/* =========================================
+   FRAME DECORATIONS
+========================================= */
+
+.frame-orange-bracket {
+    position: absolute;
+    z-index: 5;
+
+    top: -14px;
+    left: -15px;
+
+    width: 44px;
+    height: 28px;
+
+    border-top: 1.5px solid var(--accent);
+    border-left: 1.5px solid var(--accent);
+
+    pointer-events: none;
+}
+
+.frame-orange-square {
+    position: absolute;
+    z-index: 6;
+
+    display: block;
+
+    width: 14px;
+    height: 14px;
+
+    background: var(--accent);
+    pointer-events: none;
+}
+
+.frame-orange-square.square-one {
+    left: -15px;
+    bottom: 0;
+}
+
+.frame-orange-square.square-two {
+    left: -1px;
+    bottom: -14px;
+}
+
+
+/* =========================================
+   DNA CONNECTOR
+========================================= */
+
+.frame-dna-connector {
+    position: absolute;
+    z-index: 2;
+
+    top: 50%;
+    right: -100px;
+
+    width: 100px;
+    height: 1.5px;
+
+    background: var(--border);
+
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.gallery-image-card:nth-child(4n + 2) .frame-dna-connector,
+.gallery-image-card:nth-child(4n) .frame-dna-connector {
+    right: auto;
+    left: -100px;
+}
+
+
+/* =========================================
+   FOUR OUTER CORNER BRACKETS
+========================================= */
+
+.gallery-corner {
+    position: absolute;
+    z-index: 6;
+
+    width: 27px;
+    height: 27px;
+
+    pointer-events: none;
+}
+
+.gallery-corner-top-left {
+    top: 5.5%;
+    left: 2%;
+
+    border-top: 1.5px solid var(--border);
+    border-left: 1.5px solid var(--border);
+}
+
+.gallery-corner-top-right {
+    top: 5.5%;
+    right: 2%;
+
+    border-top: 1.5px solid var(--border);
+    border-right: 1.5px solid var(--border);
+}
+
+.gallery-corner-bottom-left {
+    bottom: 5.5%;
+    left: 2%;
+
+    border-bottom: 1.5px solid var(--border);
+    border-left: 1.5px solid var(--border);
+}
+
+.gallery-corner-bottom-right {
+    bottom: 5.5%;
+    right: 2%;
+
+    border-bottom: 1.5px solid var(--border);
+    border-right: 1.5px solid var(--border);
+}
+
+
+/* =========================================
+   BOTTOM FOOTER DECORATION
+========================================= */
+
+.gallery-footer-decoration {
+    position: absolute;
+    z-index: 6;
+
+    left: 8.2%;
+    right: 8.2%;
+    bottom: 5.5%;
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    pointer-events: none;
+}
+
+.gallery-footer-line {
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+}
+
+.gallery-footer-squares {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.gallery-footer-squares span {
+    display: block;
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+}
+
+
+/* =========================================
+   TECHNICAL LABELS
+========================================= */
+
+.gallery-visual-label {
+    position: absolute;
+    z-index: 4;
+
+    left: 50%;
+
+    width: max-content;
+    max-width: 100%;
+
+    font-family: var(--pixel);
+    font-size: 7px;
+    letter-spacing: .5px;
+    color: var(--muted);
+
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.gallery-label-top {
+    top: 3%;
+}
+
+.gallery-label-bottom {
+    bottom: 3%;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .gallery-stage {
+        grid-template-columns: 28% 72%;
+        padding-left: 7%;
+        padding-right: 3%;
+    }
+
+    .gallery-intro h2 {
+        font-size: clamp(45px, 6vw, 65px);
+    }
+
+    .gallery-image-card {
+        width: clamp(155px, 23vw, 220px);
+    }
+
+    .gallery-image-card img {
+        height: clamp(105px, 15vh, 135px);
+    }
+
+    .gallery-dna {
+        width: 180px;
+    }
+
+    .frame-dna-connector {
+        width: 35px;
+        right: -35px;
+    }
+
+    .gallery-image-card:nth-child(4n + 2) .frame-dna-connector,
+    .gallery-image-card:nth-child(4n) .frame-dna-connector {
+        left: -35px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .gallery-section {
+        height: 650vh;
+        min-height: 0;
+    }
+
+    .gallery-stage {
+        top: var(--nav-height);
+        height: calc(100svh - var(--nav-height));
+        min-height: 0;
+
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+
+        padding: 35px 7% 55px 9%;
+        gap: 8px;
+    }
+
+    .gallery-intro {
+        width: 100%;
+        align-self: start;
+    }
+
+    .gallery-kicker {
+        font-size: 8px;
+        margin-bottom: 6px;
+    }
+
+    .gallery-intro h2 {
+        font-size: clamp(45px, 11vw, 65px);
+    }
+
+    .gallery-intro-rule {
+        margin: 9px 0;
+    }
+
+    .gallery-description {
+        max-width: 240px;
+        font-size: 8px;
+        line-height: 1.6;
+    }
+
+    .gallery-counter {
+        position: absolute;
+        right: 0;
+        top: 0;
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .gallery-hint {
+        margin-top: 5px;
+        font-size: 7px;
+    }
+
+    .gallery-visual {
+        min-height: 0;
+        height: 100%;
+    }
+
+    .gallery-dna {
+        width: 125px;
+        height: 100%;
+    }
+
+    .gallery-image-card {
+        width: clamp(125px, 39vw, 175px);
+        padding: 4px;
+    }
+
+    .gallery-image-card img {
+        width: 100%;
+        height: clamp(85px, 13vh, 110px);
+    }
+
+    .gallery-image-card:nth-child(4n + 1),
+    .gallery-image-card:nth-child(4n + 3) {
+        left: 0;
+    }
+
+    .gallery-image-card:nth-child(4n + 2),
+    .gallery-image-card:nth-child(4n) {
+        right: 0;
+    }
+
+    .gallery-image-card figcaption {
+        min-height: 19px;
+        font-size: 6px;
+    }
+
+    .frame-orange-bracket {
+        top: -11px;
+        left: -11px;
+        width: 25px;
+        height: 25px;
+    }
+
+    .frame-orange-square {
+        width: 10px;
+        height: 10px;
+    }
+
+    .frame-orange-square.square-one {
+        left: -5px;
+        bottom: -5px;
+    }
+
+    .frame-orange-square.square-two {
+        left: 5px;
+        bottom: -15px;
+    }
+
+    .frame-dna-connector {
+        width: 15px;
+        right: -15px;
+    }
+
+    .gallery-image-card:nth-child(4n + 2) .frame-dna-connector,
+    .gallery-image-card:nth-child(4n) .frame-dna-connector {
+        left: -15px;
+    }
+
+    .gallery-corner {
+        width: 19px;
+        height: 19px;
+    }
+
+    .gallery-footer-decoration {
+        left: 9%;
+        right: 9%;
+        bottom: 5.5%;
+        gap: 12px;
+    }
+
+    .gallery-footer-squares {
+        gap: 5px;
+    }
+
+    .gallery-footer-squares span {
+        width: 9px;
+        height: 9px;
+    }
+
+    .gallery-visual-label {
+        font-size: 5px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dna-3d-helix {
+        will-change: auto;
+    }
+
+    .gallery-image-card {
+        will-change: auto;
+    }
+
+}

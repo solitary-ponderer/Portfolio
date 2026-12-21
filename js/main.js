@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     /* =====================================
-       SECTION PROGRESS
+       01 / SECTION PROGRESS
     ===================================== */
 
     const progressTrack = document.querySelector(".progress-track");
@@ -24,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (progressTrack && progressFill && progressMarker) {
 
         let activeIndex = -1;
+        let progressTicking = false;
 
         function updateSectionProgress() {
 
@@ -70,28 +71,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        let ticking = false;
+        function handleProgressScroll() {
 
-        function handleScroll() {
+            if (progressTicking) return;
 
-            if (ticking) return;
-
-            ticking = true;
+            progressTicking = true;
 
             requestAnimationFrame(() => {
 
                 updateSectionProgress();
-                ticking = false;
+                progressTicking = false;
 
             });
 
         }
 
-        window.addEventListener("scroll", handleScroll, {
-            passive: true
-        });
+        window.addEventListener(
+            "scroll",
+            handleProgressScroll,
+            { passive: true }
+        );
 
-        window.addEventListener("resize", handleScroll);
+        window.addEventListener("resize", handleProgressScroll);
 
         updateSectionProgress();
 
@@ -99,21 +100,323 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       HERO SCRAMBLE DECODE
+       02 / GENERATE 3D DNA STRUCTURE
+    ===================================== */
+
+    const dnaHelix = document.querySelector("#dnaHelix");
+
+    const dnaStrandA = document.querySelector(".dna-strand-a");
+    const dnaStrandB = document.querySelector(".dna-strand-b");
+
+    const dnaRungs = document.querySelector("#dnaRungs");
+
+    if (dnaHelix && dnaStrandA && dnaStrandB && dnaRungs) {
+
+        const turns = 4;
+        const segmentsPerTurn = 24;
+
+        const totalSegments = turns * segmentsPerTurn;
+
+        const radius = 65;
+        const helixHeight = 900;
+        const rungSpacing = 3;
+
+        for (let i = 0; i <= totalSegments; i++) {
+
+            const position = i / totalSegments;
+
+            const angle =
+                position * turns * Math.PI * 2;
+
+            const y =
+                (position - 0.5) * helixHeight;
+
+            // First strand coordinates.
+
+            const xA = Math.cos(angle) * radius;
+            const zA = Math.sin(angle) * radius;
+
+            // Second strand coordinates.
+
+            const xB = Math.cos(angle + Math.PI) * radius;
+            const zB = Math.sin(angle + Math.PI) * radius;
+
+            const segmentA = document.createElement("span");
+            const segmentB = document.createElement("span");
+
+            segmentA.className = "dna-segment";
+            segmentB.className = "dna-segment";
+
+            segmentA.style.transform =
+                `translate3d(${xA}px, ${y}px, ${zA}px)`;
+
+            segmentB.style.transform =
+                `translate3d(${xB}px, ${y}px, ${zB}px)`;
+
+            dnaStrandA.appendChild(segmentA);
+            dnaStrandB.appendChild(segmentB);
+
+
+            // Connecting rungs.
+
+            if (i % rungSpacing === 0) {
+
+                const rung = document.createElement("div");
+
+                rung.className = "dna-rung";
+
+                const deltaX = xB - xA;
+                const deltaZ = zB - zA;
+
+                const length = Math.sqrt(
+                    deltaX * deltaX + deltaZ * deltaZ
+                );
+
+                const rungAngle = Math.atan2(
+                    deltaZ,
+                    deltaX
+                ) * (180 / Math.PI);
+
+                rung.style.width = `${length}px`;
+
+                rung.style.transform =
+                    `translate3d(${xA}px, ${y}px, ${zA}px)
+                     rotateY(${-rungAngle}deg)`;
+
+                dnaRungs.appendChild(rung);
+
+            }
+
+        }
+
+    }
+
+
+    /* =====================================
+       03 / GALLERY SCROLL ANIMATION
+    ===================================== */
+
+    const gallerySection = document.querySelector("#gallery");
+
+    const galleryStage =
+        gallerySection?.querySelector(".gallery-stage");
+
+    const galleryDNA =
+        gallerySection?.querySelector("#dnaHelix");
+
+    const galleryCards = [
+        ...(gallerySection?.querySelectorAll(".gallery-image-card") || [])
+    ];
+
+    const galleryCurrent =
+        document.querySelector("#galleryCurrent");
+
+    if (
+        gallerySection &&
+        galleryStage &&
+        galleryDNA &&
+        galleryCards.length
+    ) {
+
+        const totalImages = galleryCards.length;
+        const visibleSlots = 4;
+
+        const totalSteps =
+            Math.max(1, totalImages - visibleSlots);
+
+        const rotationPerStep = 1440;
+
+        let galleryTicking = false;
+
+
+        /* =================================
+           UPDATE GALLERY POSITIONS
+        ================================= */
+
+        function updateGalleryScroll() {
+
+            const rect =
+                gallerySection.getBoundingClientRect();
+
+            const scrollableDistance =
+                gallerySection.offsetHeight - window.innerHeight;
+
+            if (scrollableDistance <= 0) return;
+
+            const travelled = Math.min(
+                Math.max(-rect.top, 0),
+                scrollableDistance
+            );
+
+            // Scroll progress from first to final frame.
+
+            const progress =
+                (travelled / scrollableDistance) * totalSteps;
+
+
+            /* =================================
+               DNA 3D ROTATION
+            ================================= */
+
+            const dnaRotation =
+                progress * rotationPerStep;
+
+            galleryDNA.style.setProperty(
+                "--dna-angle",
+                `${dnaRotation}deg`
+            );
+
+
+            /* =================================
+               FOUR IMAGE POSITIONS
+            ================================= */
+
+            const galleryVisual =
+                gallerySection.querySelector(".gallery-visual");
+
+            const trackHeight = galleryVisual
+                ? galleryVisual.clientHeight
+                : galleryStage.clientHeight;
+
+            const slotHeight =
+                trackHeight / visibleSlots;
+
+            galleryCards.forEach((card, index) => {
+
+                const distance = index - progress;
+
+                /*
+                   Each photograph occupies one vertical slot.
+
+                   The CSS controls image dimensions and preserves
+                   the original aspect ratio. No scroll-based
+                   scaling is applied to the frames.
+                */
+
+                const verticalPosition =
+                    (distance + 0.5) * slotHeight;
+
+                card.style.top =
+                    `${verticalPosition}px`;
+
+
+                // Opacity transition.
+
+                let opacity = 1;
+
+                if (distance < 0) {
+
+                    opacity = Math.max(
+                        0,
+                        1 + distance
+                    );
+
+                }
+
+                if (distance > visibleSlots - 1) {
+
+                    opacity = Math.max(
+                        0,
+                        visibleSlots - distance
+                    );
+
+                }
+
+                card.style.opacity =
+                    Math.min(1, opacity).toFixed(3);
+
+                card.style.visibility =
+                    opacity > 0.01 ? "visible" : "hidden";
+
+                card.style.transform =
+                    "translate3d(0, -50%, 0)";
+
+            });
+
+
+            /* =================================
+               IMAGE COUNTER
+            ================================= */
+
+            // Starts at 04 and reaches 10 at the bottom.
+
+            const currentPhoto =
+                travelled >= scrollableDistance - 1
+                    ? totalImages
+                    : Math.min(
+                        Math.round(progress) + visibleSlots,
+                        totalImages
+                    );
+
+            if (galleryCurrent) {
+
+                galleryCurrent.textContent =
+                    String(currentPhoto).padStart(2, "0");
+
+            }
+
+        }
+
+
+        /* =================================
+           OPTIMISED SCROLL LISTENER
+        ================================= */
+
+        function requestGalleryUpdate() {
+
+            if (galleryTicking) return;
+
+            galleryTicking = true;
+
+            requestAnimationFrame(() => {
+
+                updateGalleryScroll();
+
+                galleryTicking = false;
+
+            });
+
+        }
+
+        window.addEventListener(
+            "scroll",
+            requestGalleryUpdate,
+            { passive: true }
+        );
+
+        window.addEventListener(
+            "resize",
+            requestGalleryUpdate
+        );
+
+        updateGalleryScroll();
+
+    }
+
+
+    /* =====================================
+       04 / HERO SCRAMBLE DECODE
     ===================================== */
 
     function startHeroScramble() {
 
-        const elements = document.querySelectorAll(".scramble-text");
-        const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@";
+        const elements =
+            document.querySelectorAll(".scramble-text");
+
+        const characters =
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@";
 
         elements.forEach((element, wordIndex) => {
 
-            if (element.dataset.scrambleStarted === "true") return;
+            if (
+                element.dataset.scrambleStarted === "true"
+            ) return;
 
             element.dataset.scrambleStarted = "true";
 
-            const originalText = element.textContent.trim();
+            const originalText =
+                element.textContent.trim();
+
             const letters = originalText.split("");
 
             const duration = 1000;
@@ -132,13 +435,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
             function animate(timestamp) {
 
-                if (!startTime) startTime = timestamp;
+                if (!startTime) {
+                    startTime = timestamp;
+                }
 
-                const elapsed = timestamp - startTime;
+                const elapsed =
+                    timestamp - startTime;
 
                 if (elapsed < delay) {
+
                     requestAnimationFrame(animate);
                     return;
+
                 }
 
                 const progress = Math.min(
@@ -158,16 +466,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     letterSpans.forEach((span, index) => {
 
-                        if (index < resolvedCount || progress === 1) {
+                        if (
+                            index < resolvedCount ||
+                            progress === 1
+                        ) {
 
                             span.textContent = letters[index];
+
                             span.classList.add("decoded");
 
                         } else {
 
                             span.textContent =
                                 characters[
-                                    Math.floor(Math.random() * characters.length)
+                                    Math.floor(
+                                        Math.random() *
+                                        characters.length
+                                    )
                                 ];
 
                             span.classList.remove("decoded");
@@ -187,6 +502,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     letterSpans.forEach((span, index) => {
 
                         span.textContent = letters[index];
+
                         span.classList.add("decoded");
 
                     });
@@ -203,19 +519,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       PORTFOLIO INTRO EXPERIENCE
+       05 / PORTFOLIO INTRO EXPERIENCE
     ===================================== */
 
-    const intro = document.getElementById("introScreen");
+    const intro =
+        document.getElementById("introScreen");
 
-    const loadingBar = document.getElementById("loadingBar");
-    const loadingPercentage = document.getElementById("loadingPercentage");
-    const loadingMessage = document.getElementById("loadingMessage");
+    const loadingBar =
+        document.getElementById("loadingBar");
+
+    const loadingPercentage =
+        document.getElementById("loadingPercentage");
+
+    const loadingMessage =
+        document.getElementById("loadingMessage");
 
 
-    // If intro elements are missing, run the homepage normally.
+    // Fallback if the intro screen is absent.
 
-    if (!intro || !loadingBar || !loadingPercentage || !loadingMessage) {
+    if (
+        !intro ||
+        !loadingBar ||
+        !loadingPercentage ||
+        !loadingMessage
+    ) {
 
         startHeroScramble();
         return;
@@ -242,9 +569,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const messageInterval = setInterval(() => {
 
-        messageIndex = (messageIndex + 1) % messages.length;
+        messageIndex =
+            (messageIndex + 1) % messages.length;
 
-        loadingMessage.textContent = messages[messageIndex];
+        loadingMessage.textContent =
+            messages[messageIndex];
 
     }, 550);
 
@@ -255,9 +584,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateProgress(value) {
 
-        progress = Math.min(100, Math.max(progress, value));
+        progress = Math.min(
+            100,
+            Math.max(progress, value)
+        );
 
-        loadingBar.style.width = `${progress}%`;
+        loadingBar.style.width =
+            `${progress}%`;
 
         loadingPercentage.textContent =
             `${Math.floor(progress)}%`;
@@ -268,7 +601,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       TRACK ACTUAL PAGE READINESS
+       TRACK PAGE READINESS
     ===================================== */
 
     const images = [...document.images];
@@ -281,14 +614,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
         return new Promise(resolve => {
 
-            image.addEventListener("load", resolve, { once: true });
-            image.addEventListener("error", resolve, { once: true });
+            image.addEventListener(
+                "load",
+                resolve,
+                { once: true }
+            );
+
+            image.addEventListener(
+                "error",
+                resolve,
+                { once: true }
+            );
 
         });
 
     });
 
-    const allImagesLoaded = Promise.all(imagePromises);
+    const allImagesLoaded =
+        Promise.all(imagePromises);
 
     const pageReady = new Promise(resolve => {
 
@@ -298,7 +641,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } else {
 
-            window.addEventListener("load", resolve, { once: true });
+            window.addEventListener(
+                "load",
+                resolve,
+                { once: true }
+            );
 
         }
 
@@ -306,7 +653,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       FASTER LOADING PROGRESSION
+       LOADING PROGRESSION
     ===================================== */
 
     let simulatedProgress = 5;
@@ -318,7 +665,8 @@ document.addEventListener("DOMContentLoaded", () => {
             simulatedProgress +=
                 simulatedProgress < 65 ? 1.3 : 0.65;
 
-            simulatedProgress = Math.min(simulatedProgress, 90);
+            simulatedProgress =
+                Math.min(simulatedProgress, 90);
 
             updateProgress(simulatedProgress);
 
@@ -326,8 +674,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }, 70);
 
-
-    // Reduced minimum display time.
 
     const minimumDisplayTime = new Promise(resolve => {
 
@@ -349,14 +695,16 @@ document.addEventListener("DOMContentLoaded", () => {
         clearInterval(progressInterval);
         clearInterval(messageInterval);
 
-        loadingMessage.textContent = "YOUR WORLD IS READY.";
+        loadingMessage.textContent =
+            "YOUR WORLD IS READY.";
 
 
         /* =================================
-           FINAL 10% PROGRESS
+           FINAL PROGRESS
         ================================= */
 
-        let finalProgress = Math.max(progress, 90);
+        let finalProgress =
+            Math.max(progress, 90);
 
         const finalInterval = setInterval(() => {
 
@@ -385,8 +733,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     intro.classList.add("is-branding");
 
 
-                    // Allow the branding transition to finish.
-
                     setTimeout(() => {
 
 
@@ -394,25 +740,26 @@ document.addEventListener("DOMContentLoaded", () => {
                            STAGE 3: HOMEPAGE
                         ===================== */
 
-                        document.body.classList.add("site-revealing");
+                        document.body.classList.add(
+                            "site-revealing"
+                        );
 
                         intro.classList.add("intro-exit");
 
-                        document.body.classList.remove("intro-active");
-
-
-                        // Start hero scramble as the homepage appears.
+                        document.body.classList.remove(
+                            "intro-active"
+                        );
 
                         startHeroScramble();
 
-
-                        // Remove intro after the exit transition.
 
                         setTimeout(() => {
 
                             intro.remove();
 
-                            document.body.classList.remove("site-revealing");
+                            document.body.classList.remove(
+                                "site-revealing"
+                            );
 
                         }, 1000);
 
