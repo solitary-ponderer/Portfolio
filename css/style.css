@@ -17,7 +17,14 @@
     --body: "IBM Plex Mono", monospace;
 
     /* LAYOUT */
-    --nav-height: 74px;
+    --nav-height: clamp(74px, 7vw, 84px);
+    --page-gutter: clamp(16px, 4vw, 64px);
+    --section-spacing: clamp(48px, 8vw, 120px);
+    --content-max-width: 1550px;
+    --heading-xl: clamp(2.5rem, 7vw, 6.25rem);
+    --heading-lg: clamp(2rem, 5vw, 4rem);
+    --heading-md: clamp(1.5rem, 3vw, 2.5rem);
+    --body-font-size: clamp(13px, 1.1vw, 16px);
 }
 
 /* RESET */
@@ -38,7 +45,6 @@ body {
     background-color: var(--bg);
     color: var(--text);
     font-family: var(--body);
-    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
 
     /* GRAPH PAPER BACKGROUND */
@@ -100,6 +106,8 @@ img {
     max-width: 100%;
 }
 
+main > section { min-width: 0; }
+
 button {
     font: inherit;
 }
@@ -119,8 +127,8 @@ button {
 
 .navbar {
     width: 100%;
-    height: var(--nav-height);
-    padding: 0 2.5%;
+    min-height: var(--nav-height);
+    padding: max(10px, env(safe-area-inset-top)) max(2.5%, env(safe-area-inset-right)) 10px max(2.5%, env(safe-area-inset-left));
 
     display: flex;
     align-items: center;
@@ -391,12 +399,12 @@ button {
 @media (max-width: 750px) {
 
     :root {
-        --nav-height: 105px;
+        --nav-height: 0px;
     }
 
     .navbar {
-        height: var(--nav-height);
-        padding: 10px 5%;
+        min-height: 0;
+        padding: max(10px, env(safe-area-inset-top)) max(5%, env(safe-area-inset-right)) 8px max(5%, env(safe-area-inset-left));
 
         display: flex;
         flex-wrap: wrap;
@@ -404,8 +412,12 @@ button {
         gap: 10px;
     }
 
+    .brand, .connect-btn { min-width: 0; }
+    .nav-links a { min-height: 40px; display: inline-flex; align-items: center; }
+
     .brand {
         font-size: 12px;
+        gap: clamp(6px, 2vw, 12px);
     }
 
     .brand-logo {
@@ -413,8 +425,9 @@ button {
     }
 
     .connect-btn {
-        font-size: 10px;
-        padding: 7px 10px;
+        font-size: 11px;
+        padding: 8px 10px;
+        min-height: 40px;
     }
 
     .connect-btn .redirect-icon {
@@ -427,10 +440,11 @@ button {
         order: 3;
         justify-content: space-between;
         gap: 8px;
+        min-width: 0;
     }
 
     .nav-links a {
-        font-size: clamp(8px, 2vw, 11px);
+        font-size: clamp(10px, 2.5vw, 13px);
     }
 
     .section-progress {
@@ -442,11 +456,15 @@ button {
 
     .brand {
         gap: 7px;
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .connect-btn {
-        font-size: 8px;
+        font-size: 10px;
         gap: 5px;
     }
+
+    .navbar { padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); gap: 6px; }
+    .nav-links { gap: 2px; }
+    .nav-links a { font-size: 10px; }
 }

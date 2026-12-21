@@ -18,6 +18,7 @@
     top: var(--nav-height);
     width: 100%;
     height: calc(100svh - var(--nav-height));
+    height: calc(100dvh - var(--nav-height));
     min-height: 0;
     box-sizing: border-box;
     overflow: hidden;
@@ -570,13 +571,13 @@
 @media (max-width: 600px) {
 
     .gallery-section {
-        height: 650vh;
+        height: max(520vh, 2400px);
         min-height: 0;
     }
 
     .gallery-stage {
         top: var(--nav-height);
-        height: calc(100svh - var(--nav-height));
+        height: max(420px, calc(100dvh - var(--nav-height)));
         min-height: 0;
 
         grid-template-columns: 1fr;

@@ -9,14 +9,14 @@
     width: 100%;
     min-height: 100svh;
 
-    padding: 45px 4.5% 25px 7.8%;
+    padding: var(--section-spacing) var(--page-gutter);
 
     border-top: 1px solid rgba(36, 32, 28, .4);
 }
 
 .about-content {
     width: 100%;
-    max-width: 1550px;
+    max-width: var(--content-max-width);
     margin: 0 auto;
 }
 
@@ -43,7 +43,7 @@
 
 .about-heading h2 {
     font-family: var(--display);
-    font-size: clamp(65px, 6vw, 105px);
+    font-size: var(--heading-xl);
     font-weight: 400;
     line-height: .95;
 

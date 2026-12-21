@@ -8,7 +8,7 @@
     width: 100%;
     min-height: 100svh;
 
-    padding: 45px 4.5% 25px 7.8%;
+    padding: var(--section-spacing) var(--page-gutter);
 
     border-top: 1px solid rgba(36,32,28,.4);
 
@@ -18,7 +18,7 @@
 
 .skills-content {
     width: 100%;
-    max-width: 1550px;
+    max-width: var(--content-max-width);
     margin: 0 auto;
 
     display: flex;

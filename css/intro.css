@@ -425,6 +425,8 @@ body.site-revealing main {
 
 @media (max-width: 550px) {
 
+    .intro-screen { min-height: 100svh; min-height: 100dvh; padding-block: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-bottom)); }
+
     .intro-content {
         width: 88%;
     }
