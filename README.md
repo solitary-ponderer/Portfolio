@@ -1,7 +1,7 @@
 <div align="center">
 
 <p align="center">
-  <img src="./assets/readme/banner.png" width="100%" alt="Arkonil Sarkar Portfolio">
+  <img src="./assets/images/banner.png" width="100%" alt="Arkonil Sarkar Portfolio">
 </p>
 
 # ARKONIL SARKAR
