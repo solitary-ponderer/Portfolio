@@ -10,18 +10,28 @@ document.addEventListener("DOMContentLoaded", () => {
     const progressMarker = document.querySelector(".progress-marker");
 
     const progressItems = [
-        ...document.querySelectorAll(".progress-numbers > *")
+        ...document.querySelectorAll(".progress-numbers a")
     ];
 
     const sections = progressItems
-        .filter(item => item.matches("a"))
-        .map(item => ({
-            element: document.querySelector(item.getAttribute("href")),
-            item
-        }))
-        .filter(section => section.element);
+        .map(item => {
+            const target = document.querySelector(
+                item.getAttribute("href")
+            );
 
-    if (progressTrack && progressFill && progressMarker) {
+            return target ? {
+                element: target,
+                item
+            } : null;
+        })
+        .filter(Boolean);
+
+    if (
+        progressTrack &&
+        progressFill &&
+        progressMarker &&
+        sections.length
+    ) {
 
         let activeIndex = -1;
         let progressTicking = false;
@@ -33,10 +43,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             sections.forEach((section, index) => {
 
-                const sectionTop =
-                    section.element.getBoundingClientRect().top;
-
-                if (sectionTop <= activationPoint) {
+                if (
+                    section.element.getBoundingClientRect().top
+                    <= activationPoint
+                ) {
                     newIndex = index;
                 }
 
@@ -46,19 +56,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
             activeIndex = newIndex;
 
-            const totalMarkers = progressItems.length;
-
-            const progress = totalMarkers > 1
-                ? activeIndex / (totalMarkers - 1)
+            const progress = sections.length > 1
+                ? activeIndex / (sections.length - 1)
                 : 0;
 
-            const trackHeight = progressTrack.clientHeight;
+            // Align square marker with the active number.
 
-            progressMarker.style.top =
-                `${progress * trackHeight}px`;
+            const activeItem = progressItems[activeIndex];
+
+            if (activeItem) {
+
+                const trackRect =
+                    progressTrack.getBoundingClientRect();
+
+                const itemRect =
+                    activeItem.getBoundingClientRect();
+
+                const itemCenter =
+                    itemRect.top + itemRect.height / 2;
+
+                const markerTop =
+                    itemCenter -
+                    trackRect.top -
+                    progressMarker.offsetHeight / 2;
+
+                progressMarker.style.top =
+                    `${markerTop}px`;
+
+            }
+
+            // Update progress fill.
 
             progressFill.style.height =
                 `${progress * 100}%`;
+
+            // Update active number.
 
             progressItems.forEach((item, index) => {
 
@@ -80,6 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
             requestAnimationFrame(() => {
 
                 updateSectionProgress();
+
                 progressTicking = false;
 
             });
@@ -92,7 +125,15 @@ document.addEventListener("DOMContentLoaded", () => {
             { passive: true }
         );
 
-        window.addEventListener("resize", handleProgressScroll);
+        window.addEventListener(
+            "resize",
+            handleProgressScroll
+        );
+
+        window.addEventListener(
+            "load",
+            handleProgressScroll
+        );
 
         updateSectionProgress();
 
@@ -104,86 +145,82 @@ document.addEventListener("DOMContentLoaded", () => {
     ===================================== */
 
     const dnaHelix = document.querySelector("#dnaHelix");
-
     const dnaStrandA = document.querySelector(".dna-strand-a");
     const dnaStrandB = document.querySelector(".dna-strand-b");
-
     const dnaRungs = document.querySelector("#dnaRungs");
 
-    if (dnaHelix && dnaStrandA && dnaStrandB && dnaRungs) {
+    if (
+        dnaHelix &&
+        dnaStrandA &&
+        dnaStrandB &&
+        dnaRungs
+    ) {
 
-        const turns = 4;
-        const segmentsPerTurn = 24;
+        if (!dnaHelix.dataset.generated) {
 
-        const totalSegments = turns * segmentsPerTurn;
+            dnaHelix.dataset.generated = "true";
 
-        const radius = 65;
-        const helixHeight = 900;
-        const rungSpacing = 3;
+            const turns = 4;
+            const segmentsPerTurn = 24;
+            const totalSegments = turns * segmentsPerTurn;
 
-        for (let i = 0; i <= totalSegments; i++) {
+            const radius = 65;
+            const helixHeight = 900;
+            const rungSpacing = 3;
 
-            const position = i / totalSegments;
+            for (let i = 0; i <= totalSegments; i++) {
 
-            const angle =
-                position * turns * Math.PI * 2;
+                const position = i / totalSegments;
+                const angle = position * turns * Math.PI * 2;
+                const y = (position - 0.5) * helixHeight;
 
-            const y =
-                (position - 0.5) * helixHeight;
+                const xA = Math.cos(angle) * radius;
+                const zA = Math.sin(angle) * radius;
 
-            // First strand coordinates.
+                const xB = Math.cos(angle + Math.PI) * radius;
+                const zB = Math.sin(angle + Math.PI) * radius;
 
-            const xA = Math.cos(angle) * radius;
-            const zA = Math.sin(angle) * radius;
+                const segmentA = document.createElement("span");
+                const segmentB = document.createElement("span");
 
-            // Second strand coordinates.
+                segmentA.className = "dna-segment";
+                segmentB.className = "dna-segment";
 
-            const xB = Math.cos(angle + Math.PI) * radius;
-            const zB = Math.sin(angle + Math.PI) * radius;
+                segmentA.style.transform =
+                    `translate3d(${xA}px, ${y}px, ${zA}px)`;
 
-            const segmentA = document.createElement("span");
-            const segmentB = document.createElement("span");
+                segmentB.style.transform =
+                    `translate3d(${xB}px, ${y}px, ${zB}px)`;
 
-            segmentA.className = "dna-segment";
-            segmentB.className = "dna-segment";
+                dnaStrandA.appendChild(segmentA);
+                dnaStrandB.appendChild(segmentB);
 
-            segmentA.style.transform =
-                `translate3d(${xA}px, ${y}px, ${zA}px)`;
+                if (i % rungSpacing === 0) {
 
-            segmentB.style.transform =
-                `translate3d(${xB}px, ${y}px, ${zB}px)`;
+                    const rung = document.createElement("div");
+                    rung.className = "dna-rung";
 
-            dnaStrandA.appendChild(segmentA);
-            dnaStrandB.appendChild(segmentB);
+                    const deltaX = xB - xA;
+                    const deltaZ = zB - zA;
 
+                    const length = Math.sqrt(
+                        deltaX * deltaX + deltaZ * deltaZ
+                    );
 
-            // Connecting rungs.
+                    const rungAngle = Math.atan2(
+                        deltaZ,
+                        deltaX
+                    ) * (180 / Math.PI);
 
-            if (i % rungSpacing === 0) {
+                    rung.style.width = `${length}px`;
 
-                const rung = document.createElement("div");
+                    rung.style.transform =
+                        `translate3d(${xA}px, ${y}px, ${zA}px)
+                         rotateY(${-rungAngle}deg)`;
 
-                rung.className = "dna-rung";
+                    dnaRungs.appendChild(rung);
 
-                const deltaX = xB - xA;
-                const deltaZ = zB - zA;
-
-                const length = Math.sqrt(
-                    deltaX * deltaX + deltaZ * deltaZ
-                );
-
-                const rungAngle = Math.atan2(
-                    deltaZ,
-                    deltaX
-                ) * (180 / Math.PI);
-
-                rung.style.width = `${length}px`;
-
-                rung.style.transform =
-                    `translate3d(${xA}px, ${y}px, ${zA}px)
-                     rotateY(${-rungAngle}deg)`;
-
-                dnaRungs.appendChild(rung);
+                }
 
             }
 
@@ -228,15 +265,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let galleryTicking = false;
 
-
-        /* =================================
-           UPDATE GALLERY POSITIONS
-        ================================= */
-
         function updateGalleryScroll() {
 
-            const rect =
-                gallerySection.getBoundingClientRect();
+            const rect = gallerySection.getBoundingClientRect();
 
             const scrollableDistance =
                 gallerySection.offsetHeight - window.innerHeight;
@@ -248,15 +279,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 scrollableDistance
             );
 
-            // Scroll progress from first to final frame.
-
             const progress =
                 (travelled / scrollableDistance) * totalSteps;
 
-
-            /* =================================
-               DNA 3D ROTATION
-            ================================= */
+            // Rotate DNA.
 
             const dnaRotation =
                 progress * rotationPerStep;
@@ -266,10 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 `${dnaRotation}deg`
             );
 
-
-            /* =================================
-               FOUR IMAGE POSITIONS
-            ================================= */
+            // Position four image frames.
 
             const galleryVisual =
                 gallerySection.querySelector(".gallery-visual");
@@ -285,32 +308,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const distance = index - progress;
 
-                /*
-                   Each photograph occupies one vertical slot.
-
-                   The CSS controls image dimensions and preserves
-                   the original aspect ratio. No scroll-based
-                   scaling is applied to the frames.
-                */
-
                 const verticalPosition =
                     (distance + 0.5) * slotHeight;
 
                 card.style.top =
                     `${verticalPosition}px`;
 
-
-                // Opacity transition.
-
                 let opacity = 1;
 
                 if (distance < 0) {
-
-                    opacity = Math.max(
-                        0,
-                        1 + distance
-                    );
-
+                    opacity = Math.max(0, 1 + distance);
                 }
 
                 if (distance > visibleSlots - 1) {
@@ -333,12 +340,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             });
 
-
-            /* =================================
-               IMAGE COUNTER
-            ================================= */
-
-            // Starts at 04 and reaches 10 at the bottom.
+            // Gallery counter.
 
             const currentPhoto =
                 travelled >= scrollableDistance - 1
@@ -356,11 +358,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         }
-
-
-        /* =================================
-           OPTIMISED SCROLL LISTENER
-        ================================= */
 
         function requestGalleryUpdate() {
 
@@ -389,6 +386,11 @@ document.addEventListener("DOMContentLoaded", () => {
             requestGalleryUpdate
         );
 
+        window.addEventListener(
+            "load",
+            requestGalleryUpdate
+        );
+
         updateGalleryScroll();
 
     }
@@ -414,9 +416,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             element.dataset.scrambleStarted = "true";
 
-            const originalText =
-                element.textContent.trim();
-
+            const originalText = element.textContent.trim();
             const letters = originalText.split("");
 
             const duration = 1000;
@@ -435,12 +435,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             function animate(timestamp) {
 
-                if (!startTime) {
-                    startTime = timestamp;
-                }
+                if (!startTime) startTime = timestamp;
 
-                const elapsed =
-                    timestamp - startTime;
+                const elapsed = timestamp - startTime;
 
                 if (elapsed < delay) {
 
@@ -472,7 +469,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         ) {
 
                             span.textContent = letters[index];
-
                             span.classList.add("decoded");
 
                         } else {
@@ -502,7 +498,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     letterSpans.forEach((span, index) => {
 
                         span.textContent = letters[index];
-
                         span.classList.add("decoded");
 
                     });
@@ -519,7 +514,193 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       05 / PORTFOLIO INTRO EXPERIENCE
+       05 / GEEK CORNER INTERACTIONS
+    ===================================== */
+
+
+    // CURRENT OBSESSIONS CAROUSEL
+
+    const obsessionItems = [
+        ...document.querySelectorAll(".obsession-item")
+    ];
+
+    const obsessionDots = [
+        ...document.querySelectorAll(".obsession-dot")
+    ];
+
+    const obsessionPrev =
+        document.getElementById("obsessionPrev");
+
+    const obsessionNext =
+        document.getElementById("obsessionNext");
+
+    let activeObsession = 0;
+
+    function updateObsessionCarousel() {
+
+        obsessionItems.forEach((item, index) => {
+
+            item.classList.toggle(
+                "active",
+                index === activeObsession
+            );
+
+        });
+
+        obsessionDots.forEach((dot, index) => {
+
+            dot.classList.toggle(
+                "active",
+                index === activeObsession
+            );
+
+        });
+
+    }
+
+    function changeObsession(direction) {
+
+        if (!obsessionItems.length) return;
+
+        activeObsession =
+            (
+                activeObsession +
+                direction +
+                obsessionItems.length
+            ) % obsessionItems.length;
+
+        updateObsessionCarousel();
+
+    }
+
+    obsessionPrev?.addEventListener("click", () => {
+        changeObsession(-1);
+    });
+
+    obsessionNext?.addEventListener("click", () => {
+        changeObsession(1);
+    });
+
+
+    // RANDOM FACTS
+
+    const geekFacts = [
+        "I can spend hours perfecting the smallest details of a user interface.",
+        "I enjoy turning random ideas into projects I can actually build.",
+        "My curiosity about how games work helped get me interested in technology.",
+        "I enjoy photography because it makes ordinary moments worth noticing.",
+        "I write lyrics and sometimes turn poems into songs.",
+        "I like experimenting with both software and electronics.",
+        "Pixel art and retro game aesthetics have a special place in my heart.",
+        "I can go from debugging code to writing something creative in the same evening.",
+        "I enjoy learning how things work, even when I have no immediate use for them.",
+        "A good project idea can keep me thinking about it for days.",
+        "My OCD makes sure every file and everything in my room is symmetrically arranged.",
+        "Say sports and you'll find me on the ground, ready for anything.",
+        "I'm a VERY fast learner. Give me a little time and I'll figure it out.",
+        "It took me just 3 months to reach 1.5K Elo in chess.",
+        "I have a 10-year-old Minecraft world. Still playing, still haven't defeated the Ender Dragon. >.<",
+        "Photography runs in my blood. Genuinely, like father, like son.",
+        "Despite my online behaviour, I'm actually a pretty silent guy.",
+        "I'm a literature enthusiast who loves writing poems and little things.",
+        "I'd choose nature over city life any day. I travel for the landscapes.",
+        "Professional larper, by the way."
+    ];
+
+    const randomFactText =
+        document.getElementById("randomFactText");
+
+    const randomFactButton =
+        document.getElementById("randomFactButton");
+
+    let previousFactIndex = -1;
+
+    randomFactButton?.addEventListener("click", () => {
+
+        if (!randomFactText || !geekFacts.length) return;
+
+        let nextFactIndex;
+
+        // Avoid showing the same fact twice consecutively.
+
+        do {
+
+            nextFactIndex = Math.floor(
+                Math.random() * geekFacts.length
+            );
+
+        } while (
+            geekFacts.length > 1 &&
+            nextFactIndex === previousFactIndex
+        );
+
+        previousFactIndex = nextFactIndex;
+
+        randomFactText.classList.add("is-changing");
+
+        setTimeout(() => {
+
+            randomFactText.textContent =
+                geekFacts[nextFactIndex];
+
+            randomFactText.classList.remove("is-changing");
+
+        }, 140);
+
+    });
+
+
+    // ACHIEVEMENT CHECKBOXES
+
+    const achievementItems = [
+        ...document.querySelectorAll(".achievement-item")
+    ];
+
+    achievementItems.forEach(item => {
+
+        const checkbox =
+            item.querySelector("input[type='checkbox']");
+
+        if (!checkbox) return;
+
+        const updateAchievement = () => {
+
+            item.classList.toggle(
+                "completed",
+                checkbox.checked
+            );
+
+        };
+
+        checkbox.addEventListener(
+            "change",
+            updateAchievement
+        );
+
+        updateAchievement();
+
+    });
+
+
+    /* =====================================
+       06 / FOOTER INTERACTIONS
+    ===================================== */
+
+    const backToTopButton =
+        document.getElementById("backToTop");
+
+    backToTopButton?.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+
+    /* =====================================
+       07 / PORTFOLIO INTRO EXPERIENCE
     ===================================== */
 
     const intro =
@@ -534,8 +715,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const loadingMessage =
         document.getElementById("loadingMessage");
 
-
-    // Fallback if the intro screen is absent.
+    // Fallback if intro screen is absent.
 
     if (
         !intro ||
@@ -552,9 +732,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("intro-active");
 
 
-    /* =====================================
-       LOADING MESSAGES
-    ===================================== */
+    // Loading messages.
 
     const messages = [
         "GENERATING TERRAIN...",
@@ -578,9 +756,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 550);
 
 
-    /* =====================================
-       PROGRESS BAR CONTROL
-    ===================================== */
+    // Progress bar control.
 
     function updateProgress(value) {
 
@@ -589,8 +765,7 @@ document.addEventListener("DOMContentLoaded", () => {
             Math.max(progress, value)
         );
 
-        loadingBar.style.width =
-            `${progress}%`;
+        loadingBar.style.width = `${progress}%`;
 
         loadingPercentage.textContent =
             `${Math.floor(progress)}%`;
@@ -600,9 +775,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateProgress(5);
 
 
-    /* =====================================
-       TRACK PAGE READINESS
-    ===================================== */
+    // Track page readiness.
 
     const images = [...document.images];
 
@@ -652,9 +825,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    /* =====================================
-       LOADING PROGRESSION
-    ===================================== */
+    // Loading progression.
 
     let simulatedProgress = 5;
 
@@ -674,17 +845,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }, 70);
 
-
     const minimumDisplayTime = new Promise(resolve => {
-
         setTimeout(resolve, 2500);
-
     });
 
 
-    /* =====================================
-       INTRO SEQUENCE
-    ===================================== */
+    // Intro sequence.
 
     Promise.all([
         allImagesLoaded,
@@ -698,47 +864,29 @@ document.addEventListener("DOMContentLoaded", () => {
         loadingMessage.textContent =
             "YOUR WORLD IS READY.";
 
-
-        /* =================================
-           FINAL PROGRESS
-        ================================= */
-
-        let finalProgress =
-            Math.max(progress, 90);
+        let finalProgress = Math.max(progress, 90);
 
         const finalInterval = setInterval(() => {
 
             finalProgress += 3;
-
             updateProgress(finalProgress);
 
             if (finalProgress >= 100) {
 
                 clearInterval(finalInterval);
-
                 updateProgress(100);
 
-
-                /* =============================
-                   STAGE 1: LOADING COMPLETE
-                ============================= */
+                // Stage 1: Loading complete.
 
                 setTimeout(() => {
 
-
-                    /* =========================
-                       STAGE 2: BRAND REVEAL
-                    ========================= */
+                    // Stage 2: Brand reveal.
 
                     intro.classList.add("is-branding");
 
-
                     setTimeout(() => {
 
-
-                        /* =====================
-                           STAGE 3: HOMEPAGE
-                        ===================== */
+                        // Stage 3: Homepage reveal.
 
                         document.body.classList.add(
                             "site-revealing"
@@ -751,7 +899,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         );
 
                         startHeroScramble();
-
 
                         setTimeout(() => {
 

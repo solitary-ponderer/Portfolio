@@ -1,0 +1,920 @@
+
+/* =========================================
+   06 / GEEK CORNER
+========================================= */
+
+.geek-section {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    padding: 24px 2.5% 28px;
+    box-sizing: border-box;
+    background: var(--bg);
+    border-top: 1px solid rgba(36, 32, 28, .45);
+    overflow: hidden;
+}
+
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.geek-main {
+    position: relative;
+    width: 100%;
+    min-height: 560px;
+
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(300px, 1.42fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+    gap: 20px;
+
+    padding: 12px 2.2% 28px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   OUTER CORNER MARKS
+========================================= */
+
+.geek-corner {
+    position: absolute;
+    z-index: 5;
+    width: 28px;
+    height: 28px;
+    pointer-events: none;
+}
+
+.geek-corner-tl {
+    top: 0;
+    left: 0;
+    border-top: 2px solid var(--border);
+    border-left: 2px solid var(--border);
+}
+
+.geek-corner-tr {
+    top: 0;
+    right: 0;
+    border-top: 2px solid var(--border);
+    border-right: 2px solid var(--border);
+}
+
+.geek-corner-bl {
+    bottom: 0;
+    left: 0;
+    border-bottom: 2px solid var(--border);
+    border-left: 2px solid var(--border);
+}
+
+.geek-corner-br {
+    bottom: 0;
+    right: 0;
+    border-bottom: 2px solid var(--border);
+    border-right: 2px solid var(--border);
+}
+
+
+/* =========================================
+   LEFT COLUMN
+========================================= */
+
+.geek-left {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    min-width: 0;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.geek-heading {
+    position: relative;
+    margin-bottom: 2px;
+}
+
+.geek-kicker {
+    margin-bottom: 13px;
+
+    font-family: var(--pixel);
+    font-size: clamp(9px, .9vw, 14px);
+    letter-spacing: .4px;
+}
+
+.geek-heading h2 {
+    font-family: var(--display);
+    font-size: clamp(49px, 4.6vw, 76px);
+    font-weight: 400;
+    line-height: .88;
+    letter-spacing: -1px;
+}
+
+.geek-heading h2 span {
+    color: var(--accent);
+}
+
+.geek-heading-decoration {
+    width: 80px;
+    height: 2px;
+    margin-top: 17px;
+    background: var(--border);
+}
+
+
+/* =========================================
+   INTRO TEXT
+========================================= */
+
+.geek-intro {
+    position: absolute;
+    top: 45px;
+    right: 0;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    transform: translateX(4%);
+}
+
+.geek-intro-line {
+    display: block;
+    width: 2px;
+    height: 92px;
+    flex-shrink: 0;
+    background: var(--border);
+}
+
+.geek-intro p {
+    font-family: var(--pixel);
+    font-size: clamp(8px, .75vw, 11px);
+    line-height: 2;
+}
+
+
+/* =========================================
+   INTEREST CARDS
+========================================= */
+
+.geek-interest-card {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-height: 95px;
+    padding: 12px 30px 12px 16px;
+
+    border: 1.5px solid var(--border);
+    background: rgba(255, 255, 255, .13);
+
+    clip-path: polygon(
+        12px 0,
+        calc(100% - 12px) 0,
+        100% 12px,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        12px 100%,
+        0 calc(100% - 12px),
+        0 12px
+    );
+
+    transition:
+        background .25s ease,
+        transform .25s ease;
+}
+
+.geek-interest-card:hover {
+    background: rgba(236, 120, 37, .07);
+    transform: translateX(4px);
+}
+
+.geek-interest-icon {
+    display: block;
+
+    width: clamp(36px, 3.3vw, 52px);
+    height: clamp(36px, 3.3vw, 52px);
+
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.geek-interest-copy {
+    min-width: 0;
+}
+
+.geek-interest-copy h3 {
+    margin-bottom: 4px;
+
+    font-family: var(--display);
+    font-size: clamp(17px, 1.45vw, 24px);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.geek-interest-copy p {
+    font-family: var(--body);
+    font-size: clamp(9px, .77vw, 12px);
+    line-height: 1.55;
+}
+
+.geek-card-spark {
+    position: absolute;
+    top: 9px;
+    right: 11px;
+
+    width: 20px;
+    height: 20px;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   CENTRAL ILLUSTRATION
+========================================= */
+
+.geek-room {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+}
+
+.geek-room-image {
+    display: block;
+
+    width: 108%;
+    max-width: 680px;
+    max-height: 610px;
+    height: auto;
+
+    object-fit: contain;
+
+    filter: drop-shadow(0 5px 2px rgba(36, 32, 28, .08));
+
+    transition:
+        transform .35s ease,
+        filter .35s ease;
+}
+
+.geek-room-image:hover {
+    transform: scale(1.045);
+
+    filter:
+        drop-shadow(0 0 12px rgba(236, 120, 37, .45))
+        drop-shadow(0 0 28px rgba(236, 120, 37, .25));
+}
+
+
+/* =========================================
+   RIGHT COLUMN
+========================================= */
+
+.geek-right {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    min-width: 0;
+}
+
+.geek-right .geek-interest-card {
+    min-height: 94px;
+}
+
+
+/* =========================================
+   ALSO INTO
+========================================= */
+
+.geek-also {
+    margin-top: 8px;
+}
+
+.geek-also-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 10px;
+}
+
+.geek-also-heading h3 {
+    flex-shrink: 0;
+
+    font-family: var(--display);
+    font-size: clamp(20px, 1.7vw, 28px);
+    font-weight: 400;
+}
+
+.geek-also-heading span {
+    width: 100%;
+    height: 1.5px;
+    background: var(--border);
+}
+
+.geek-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.geek-tags span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 7px 11px;
+
+    border-radius: 30px;
+    background: var(--text);
+    color: var(--bg);
+
+    font-family: var(--body);
+    font-size: clamp(9px, .7vw, 11px);
+    white-space: nowrap;
+}
+
+.geek-tags b {
+    color: var(--accent);
+    font-size: 14px;
+}
+
+
+/* =========================================
+   BOTTOM DASHBOARD
+========================================= */
+
+.geek-dashboard {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 1.05fr .95fr 1.05fr;
+
+    width: 100%;
+    min-height: 205px;
+
+    padding: 20px 24px;
+
+    box-sizing: border-box;
+
+    background: var(--text);
+    color: var(--bg);
+
+    border: 5px solid var(--text);
+    border-radius: 15px;
+    outline: 1px solid var(--text);
+}
+
+.geek-dashboard-column {
+    min-width: 0;
+    padding: 0 24px;
+}
+
+.geek-dashboard-column:first-child {
+    padding-left: 10px;
+}
+
+.geek-dashboard-column + .geek-dashboard-column {
+    border-left: 1px solid rgba(244, 235, 223, .65);
+}
+
+
+/* =========================================
+   DASHBOARD HEADINGS
+========================================= */
+
+.geek-dashboard-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 15px;
+}
+
+.geek-dashboard-heading img {
+    width: 29px;
+    height: 29px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.geek-dashboard-heading h3 {
+    font-family: var(--display);
+    font-size: clamp(15px, 1.3vw, 21px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+
+/* =========================================
+   OBSESSION CAROUSEL
+========================================= */
+
+.obsession-carousel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.obsession-arrow {
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.obsession-arrow img {
+    width: 20px;
+    height: 25px;
+    object-fit: contain;
+
+    filter: brightness(0) invert(1);
+
+    transition: transform .2s ease;
+}
+
+.obsession-arrow:hover img {
+    transform: scale(1.15);
+}
+
+.obsession-items {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.obsession-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: clamp(55px, 6vw, 88px);
+    height: clamp(65px, 6.5vw, 98px);
+
+    padding: 7px;
+    box-sizing: border-box;
+
+    border: 1.5px solid rgba(244, 235, 223, .9);
+    border-radius: 12px;
+
+    opacity: .65;
+
+    transition:
+        opacity .25s ease,
+        border-color .25s ease,
+        transform .25s ease;
+}
+
+.obsession-item.active {
+    opacity: 1;
+    border-color: var(--bg);
+    transform: translateY(-3px);
+}
+
+.obsession-item img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.obsession-dots {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+
+    margin-top: 12px;
+}
+
+.obsession-dot {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+    background: #8d857b;
+
+    transition: background .2s ease;
+}
+
+.obsession-dot.active {
+    background: var(--accent);
+}
+
+
+/* =========================================
+   ACHIEVEMENTS
+========================================= */
+
+.achievement-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.achievement-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    width: fit-content;
+
+    font-family: var(--body);
+    font-size: clamp(10px, .83vw, 13px);
+
+    cursor: pointer;
+}
+
+.achievement-item input {
+    appearance: none;
+
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 2px;
+
+    background-image: url("../assets/icons/empty_checkbox.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    cursor: pointer;
+}
+
+.achievement-item input:checked {
+    background-image: url("../assets/icons/checked_checkbox.png");
+}
+
+.achievement-item span {
+    transition: opacity .2s ease;
+}
+
+.achievement-item.completed span {
+    opacity: 1;
+}
+
+
+/* =========================================
+   RANDOM FACT
+========================================= */
+
+.geek-random {
+    display: flex;
+    flex-direction: column;
+}
+
+.random-fact-content {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    flex: 1;
+}
+
+.random-fact-content p {
+    flex: 1;
+    min-width: 0;
+
+    min-height: 72px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 12px 14px;
+    box-sizing: border-box;
+
+    border: 1.5px solid var(--bg);
+    border-radius: 12px;
+
+    font-family: var(--body);
+    font-size: clamp(10px, .85vw, 13px);
+    line-height: 1.6;
+
+    transition: opacity .14s ease;
+}
+
+.random-fact-content p.is-changing {
+    opacity: 0;
+}
+
+#randomFactButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    flex-shrink: 0;
+
+    padding: 10px 12px;
+
+    border: 2px solid var(--accent);
+    border-radius: 9px;
+
+    background: transparent;
+    color: var(--accent);
+
+    font-family: var(--pixel);
+    font-size: clamp(8px, .7vw, 10px);
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+#randomFactButton:hover {
+    background: var(--accent);
+    color: var(--text);
+}
+
+#randomFactButton img {
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+    object-fit: contain;
+
+    transition: transform .25s ease;
+}
+
+#randomFactButton:hover img {
+    transform: rotate(45deg);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .geek-main {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(240px, 1.15fr)
+            minmax(0, 1fr);
+
+        gap: 12px;
+        padding-left: 1%;
+        padding-right: 1%;
+    }
+
+    .geek-intro {
+        position: static;
+        transform: none;
+        margin: 8px 0;
+    }
+
+    .geek-intro-line {
+        height: 65px;
+    }
+
+    .geek-interest-card {
+        gap: 10px;
+        padding: 10px 23px 10px 10px;
+    }
+
+    .geek-dashboard {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .geek-random {
+        grid-column: 1 / -1;
+
+        border-left: none !important;
+        border-top: 1px solid rgba(244, 235, 223, .65);
+
+        padding-top: 18px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
+@media (max-width: 760px) {
+
+    .geek-section {
+        padding: 22px 5% 25px;
+    }
+
+    .geek-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        padding: 12px 2% 25px;
+    }
+
+    .geek-left {
+        grid-column: 1;
+    }
+
+    .geek-room {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+    }
+
+    .geek-room-image {
+        max-height: 340px;
+    }
+
+    .geek-right {
+        grid-column: 1 / -1;
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .geek-right .geek-also {
+        grid-column: 1 / -1;
+    }
+
+    .geek-heading h2 {
+        font-size: clamp(45px, 9vw, 65px);
+    }
+
+    .geek-intro {
+        display: none;
+    }
+
+    .geek-interest-card {
+        min-height: 85px;
+    }
+
+    .geek-dashboard {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .geek-dashboard-column,
+    .geek-dashboard-column:first-child {
+        padding: 0;
+    }
+
+    .geek-dashboard-column + .geek-dashboard-column {
+        padding-left: 16px;
+    }
+
+    .geek-random {
+        grid-column: 1 / -1;
+        padding: 18px 0 0;
+        border-left: none !important;
+        border-top: 1px solid rgba(244, 235, 223, .65);
+    }
+
+}
+
+
+/* =========================================
+   PHONE
+========================================= */
+
+@media (max-width: 520px) {
+
+    .geek-main {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .geek-heading h2 {
+        font-size: 58px;
+    }
+
+    .geek-room {
+        order: 2;
+        min-height: 240px;
+    }
+
+    .geek-room-image {
+        width: 90%;
+        max-height: 350px;
+    }
+
+    .geek-left {
+        order: 1;
+    }
+
+    .geek-right {
+        order: 3;
+        display: flex;
+    }
+
+    .geek-interest-card {
+        min-height: 88px;
+    }
+
+    .geek-interest-copy h3 {
+        font-size: 20px;
+    }
+
+    .geek-interest-copy p {
+        font-size: 11px;
+    }
+
+    .geek-dashboard {
+        grid-template-columns: 1fr;
+        padding: 18px 15px;
+        border-width: 4px;
+    }
+
+    .geek-dashboard-column,
+    .geek-dashboard-column:first-child {
+        padding: 0;
+    }
+
+    .geek-dashboard-column + .geek-dashboard-column {
+        border-left: none;
+        border-top: 1px solid rgba(244, 235, 223, .65);
+        padding-top: 18px;
+    }
+
+    .geek-random {
+        grid-column: auto;
+    }
+
+    .obsession-items {
+        gap: 10px;
+    }
+
+    .obsession-item {
+        width: 72px;
+        height: 78px;
+    }
+
+    .random-fact-content {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #randomFactButton {
+        align-self: flex-start;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .geek-interest-card,
+    .obsession-item,
+    .obsession-dot,
+    #randomFactButton,
+    .random-fact-content p {
+        transition: none;
+    }
+
+}

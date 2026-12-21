@@ -4,19 +4,16 @@
 ========================================= */
 
 :root {
-    /* COLOURS */
     --bg: #f4ebdf;
     --text: #24201c;
     --accent: #ec7825;
     --border: #24201c;
     --muted: #716b64;
 
-    /* TYPOGRAPHY */
     --display: "Anton", sans-serif;
     --pixel: "Silkscreen", sans-serif;
     --body: "IBM Plex Mono", monospace;
 
-    /* LAYOUT */
     --nav-height: clamp(74px, 7vw, 84px);
     --page-gutter: clamp(16px, 4vw, 64px);
     --section-spacing: clamp(48px, 8vw, 120px);
@@ -47,7 +44,6 @@ body {
     font-family: var(--body);
     -webkit-font-smoothing: antialiased;
 
-    /* GRAPH PAPER BACKGROUND */
     background-image:
         linear-gradient(to right, rgba(36,32,28,0.055) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(36,32,28,0.055) 1px, transparent 1px),
@@ -69,7 +65,6 @@ body::after {
     content: "";
     position: fixed;
     inset: 0;
-
     z-index: 0;
     pointer-events: none;
 
@@ -78,7 +73,6 @@ body::after {
     background-size: 600px 600px;
     background-position: right 10% top 15%;
     background-repeat: repeat;
-
     opacity: 0.22;
 }
 
@@ -106,7 +100,9 @@ img {
     max-width: 100%;
 }
 
-main > section { min-width: 0; }
+main > section {
+    min-width: 0;
+}
 
 button {
     font: inherit;
@@ -128,7 +124,12 @@ button {
 .navbar {
     width: 100%;
     min-height: var(--nav-height);
-    padding: max(10px, env(safe-area-inset-top)) max(2.5%, env(safe-area-inset-right)) 10px max(2.5%, env(safe-area-inset-left));
+
+    padding:
+        max(10px, env(safe-area-inset-top))
+        max(2.5%, env(safe-area-inset-right))
+        10px
+        max(2.5%, env(safe-area-inset-left));
 
     display: flex;
     align-items: center;
@@ -223,7 +224,6 @@ button {
 
     object-fit: contain;
     flex-shrink: 0;
-
     vertical-align: middle;
 
     transition: transform 0.25s ease;
@@ -281,24 +281,34 @@ button {
 
 .section-progress {
     position: fixed;
-    left: 1.3%;
+
+    /* Move rail closer to viewport edge */
+    left: clamp(8px, 0.65vw, 13px);
+
     top: 50%;
     transform: translateY(-50%);
 
-    width: 65px;
+    /* More controlled width */
+    width: 58px;
     height: 320px;
 
     display: flex;
     align-items: stretch;
-    gap: 19px;
+
+    /* Reduced gap keeps labels away from content */
+    gap: 13px;
 
     z-index: 90;
+
+    pointer-events: none;
 }
 
 /* TRACK */
 
 .progress-track {
     position: relative;
+
+    flex: 0 0 2px;
     width: 2px;
     height: 100%;
 
@@ -322,24 +332,29 @@ button {
 
 .progress-marker {
     position: absolute;
-    top: 0;
-    left: 50%;
 
-    width: 12px;
-    height: 12px;
+    left: 50%;
+    top: 0;
+
+    width: 15px;
+    height: 15px;
+
+    transform: translateX(-50%);
 
     background: var(--text);
+    z-index: 5;
 
-    transform: translate(-50%, -50%);
-    z-index: 2;
+    transition: top 0.25s ease;
 }
 
-/* NUMBERS */
+/* NUMBER LABELS */
 
 .progress-numbers {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+
+    min-width: 25px;
 
     font-family: var(--pixel);
     font-size: 10px;
@@ -348,6 +363,8 @@ button {
 
 .progress-numbers a,
 .progress-numbers span {
+    display: inline-block;
+
     color: var(--text);
     opacity: 0.65;
 
@@ -362,6 +379,7 @@ button {
 
 .progress-numbers a {
     cursor: pointer;
+    pointer-events: auto;
 }
 
 .progress-numbers .active {
@@ -404,7 +422,12 @@ button {
 
     .navbar {
         min-height: 0;
-        padding: max(10px, env(safe-area-inset-top)) max(5%, env(safe-area-inset-right)) 8px max(5%, env(safe-area-inset-left));
+
+        padding:
+            max(10px, env(safe-area-inset-top))
+            max(5%, env(safe-area-inset-right))
+            8px
+            max(5%, env(safe-area-inset-left));
 
         display: flex;
         flex-wrap: wrap;
@@ -412,8 +435,16 @@ button {
         gap: 10px;
     }
 
-    .brand, .connect-btn { min-width: 0; }
-    .nav-links a { min-height: 40px; display: inline-flex; align-items: center; }
+    .brand,
+    .connect-btn {
+        min-width: 0;
+    }
+
+    .nav-links a {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+    }
 
     .brand {
         font-size: 12px;
@@ -447,6 +478,7 @@ button {
         font-size: clamp(10px, 2.5vw, 13px);
     }
 
+    /* Hide rail on mobile to protect hero layout */
     .section-progress {
         display: none;
     }
@@ -464,7 +496,19 @@ button {
         gap: 5px;
     }
 
-    .navbar { padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); gap: 6px; }
-    .nav-links { gap: 2px; }
-    .nav-links a { font-size: 10px; }
+    .navbar {
+        padding-inline:
+            max(12px, env(safe-area-inset-left))
+            max(12px, env(safe-area-inset-right));
+
+        gap: 6px;
+    }
+
+    .nav-links {
+        gap: 2px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
 }
