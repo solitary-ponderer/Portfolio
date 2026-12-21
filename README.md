@@ -4,10 +4,6 @@
   <img src="./assets/images/banner.png" width="100%" alt="Arkonil Sarkar Portfolio">
 </p>
 
-# ARKONIL SARKAR
-
-### ENGINEER / DEVELOPER / CREATOR
-
 `[ SYSTEM ONLINE ]` &nbsp; `[ PORTFOLIO v1.0 ]`
 
 **A LITTLE CORNER OF THE INTERNET.**
