@@ -1,0 +1,416 @@
+
+/* =========================================
+   07 / CONNECT WITH ME
+========================================= */
+
+.connect-section {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    padding: clamp(55px, 7vw, 100px) var(--page-gutter);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    color: var(--text);
+}
+
+.connect-container {
+    position: relative;
+    width: 100%;
+    max-width: 1550px;
+}
+
+/* SECTION LABEL */
+
+.connect-section-label {
+    margin-bottom: 20px;
+
+    font-family: var(--pixel);
+    font-size: clamp(11px, 1vw, 15px);
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+
+/* MAIN LAYOUT */
+
+.connect-layout {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+
+    align-items: center;
+
+    min-height: 390px;
+    padding: clamp(25px, 3vw, 45px);
+
+    border: 2px solid var(--text);
+    background: rgba(244, 235, 223, .88);
+
+    overflow: visible;
+}
+
+/* PIXEL CORNER DECORATIONS */
+
+.connect-layout::before,
+.connect-layout::after {
+    content: "";
+    position: absolute;
+
+    width: 30px;
+    height: 30px;
+
+    pointer-events: none;
+}
+
+.connect-layout::before {
+    top: -9px;
+    left: -9px;
+
+    border-top: 2px solid var(--text);
+    border-left: 2px solid var(--text);
+}
+
+.connect-layout::after {
+    right: -9px;
+    bottom: -9px;
+
+    border-right: 2px solid var(--text);
+    border-bottom: 2px solid var(--text);
+}
+
+/* LEFT CONTENT */
+
+.connect-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: clamp(20px, 2.5vw, 35px);
+
+    min-width: 0;
+}
+
+/* HEADING */
+
+.connect-heading {
+    display: grid;
+    grid-template-columns: auto 1fr;
+
+    align-items: center;
+    gap: 20px;
+}
+
+.connect-heading h2 {
+    font-family: var(--display);
+    font-size: clamp(38px, 4.5vw, 72px);
+    line-height: .95;
+    font-weight: 400;
+}
+
+.connect-heading h2 span {
+    color: var(--accent);
+}
+
+.connect-heading > p {
+    padding-left: 16px;
+    border-left: 2px solid var(--text);
+
+    font-family: var(--pixel);
+    font-size: clamp(8px, .7vw, 11px);
+    line-height: 1.8;
+}
+
+/* INTRODUCTION */
+
+.connect-intro {
+    position: relative;
+
+    padding: 15px 18px;
+
+    border: 1.5px solid var(--text);
+    background: rgba(255, 255, 255, .12);
+
+    max-width: 460px;
+}
+
+.connect-intro::before {
+    content: "";
+    position: absolute;
+
+    top: -7px;
+    left: -7px;
+
+    width: 11px;
+    height: 11px;
+
+    background: var(--accent);
+}
+
+.connect-intro p {
+    font-family: var(--body);
+    font-size: clamp(11px, .9vw, 14px);
+    line-height: 1.65;
+}
+
+/* OPEN FOR */
+
+.connect-open {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.connect-open h3 {
+    font-family: var(--pixel);
+    font-size: clamp(10px, .85vw, 13px);
+    font-weight: 400;
+
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--text);
+}
+
+.connect-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.connect-tags span {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 7px 12px;
+
+    background: var(--text);
+    color: var(--bg);
+
+    border: 1px solid var(--text);
+    border-radius: 20px;
+
+    font-family: var(--body);
+    font-size: clamp(9px, .75vw, 12px);
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        transform .2s ease;
+}
+
+.connect-tags span:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--text);
+    transform: translateY(-2px);
+}
+
+/* MAIN IMAGE */
+
+.connect-visual {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    height: 100%;
+}
+
+.connect-main-image {
+    display: block;
+
+    width: 100%;
+    max-width: 650px;
+    max-height: 460px;
+
+    object-fit: contain;
+
+    transition:
+        transform .35s ease,
+        filter .35s ease;
+}
+
+.connect-main-image:hover {
+    transform: scale(1.045);
+
+    filter: drop-shadow(
+        0 0 18px rgba(236, 120, 37, .32)
+    );
+}
+
+/* =========================================
+   BOTTOM INFORMATION BAR
+========================================= */
+
+.connect-info-bar {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+
+    align-items: center;
+    gap: clamp(16px, 2vw, 30px);
+
+    margin-top: 14px;
+    padding: 17px 24px;
+
+    background: var(--text);
+    color: var(--bg);
+
+    border: 2px solid var(--text);
+}
+
+.connect-info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-width: 0;
+}
+
+.connect-info-icon {
+    width: clamp(27px, 3vw, 40px);
+    height: clamp(27px, 3vw, 40px);
+
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.connect-info-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.connect-info-heading h3 {
+    font-family: var(--pixel);
+    font-size: clamp(10px, .9vw, 14px);
+    font-weight: 400;
+}
+
+.connect-info-heading p {
+    font-family: var(--body);
+    font-size: clamp(9px, .75vw, 12px);
+    line-height: 1.5;
+    color: rgba(244, 235, 223, .85);
+}
+
+.connect-info-heading p span {
+    color: var(--accent);
+}
+
+.connect-info-divider {
+    width: 1px;
+    height: 48px;
+
+    background: rgba(244, 235, 223, .65);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .connect-layout {
+        grid-template-columns: .95fr 1.05fr;
+        padding: 25px;
+    }
+
+    .connect-heading {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .connect-heading > p {
+        padding-left: 10px;
+    }
+
+    .connect-main-image {
+        max-height: 380px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .connect-section {
+        min-height: auto;
+        padding: 55px 18px;
+    }
+
+    .connect-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 22px;
+    }
+
+    .connect-heading {
+        grid-template-columns: auto 1fr;
+        gap: 14px;
+    }
+
+    .connect-heading h2 {
+        font-size: clamp(38px, 9vw, 55px);
+    }
+
+    .connect-visual {
+        grid-row: 2;
+    }
+
+    .connect-main-image {
+        width: 100%;
+        max-height: 350px;
+    }
+
+    .connect-info-bar {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 18px;
+    }
+
+    .connect-info-divider {
+        width: 100%;
+        height: 1px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .connect-section {
+        padding-inline: 12px;
+    }
+
+    .connect-layout {
+        padding: 17px;
+    }
+
+    .connect-heading {
+        grid-template-columns: 1fr;
+    }
+
+    .connect-heading > p {
+        font-size: 9px;
+    }
+
+    .connect-intro p {
+        font-size: 11px;
+    }
+
+    .connect-tags {
+        gap: 7px;
+    }
+
+    .connect-tags span {
+        font-size: 9px;
+        padding: 6px 9px;
+    }
+
+    .connect-info-bar {
+        padding: 15px;
+    }
+}
