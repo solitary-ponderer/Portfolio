@@ -518,7 +518,9 @@ document.addEventListener("DOMContentLoaded", () => {
     ===================================== */
 
 
-    // CURRENT OBSESSIONS CAROUSEL
+    /* =====================================
+       CURRENT OBSESSIONS CAROUSEL
+    ===================================== */
 
     const obsessionItems = [
         ...document.querySelectorAll(".obsession-item")
@@ -582,7 +584,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    // RANDOM FACTS
+    /* =====================================
+       RANDOM FACTS
+    ===================================== */
 
     const geekFacts = [
         "I can spend hours perfecting the smallest details of a user interface.",
@@ -650,7 +654,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    // ACHIEVEMENT CHECKBOXES
+    /* =====================================
+       ACHIEVEMENT CHECKBOXES
+    ===================================== */
 
     const achievementItems = [
         ...document.querySelectorAll(".achievement-item")
